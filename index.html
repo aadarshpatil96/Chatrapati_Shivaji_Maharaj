@@ -1327,5 +1327,42 @@ document.querySelectorAll('h3').forEach(async h=>{const q=map[h.textContent.trim
 try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q));if(r.ok){const d=await r.json();const src=(d.originalimage&&d.originalimage.source)||(d.thumbnail&&d.thumbnail.source);if(src)box.innerHTML='<img src="'+src+'" alt="'+h.textContent.trim()+' photo" class="w-full h-full object-cover">';}}catch(_){}});})();
 
 </script>
+<style>
+#bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(42,6,10,.94);backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
+#bottom-nav a{color:#ffe9a8;text-decoration:none;font-weight:700;font-size:13px;text-align:center}
+body{padding-bottom:64px}
+#sahyadri-3d{height:380px;border-radius:24px;overflow:hidden;background:linear-gradient(#1a0b2e,#7a1f2b);position:relative;margin:20px 0}
+#sahyadri-3d canvas{width:100%;height:100%;display:block}
+</style>
+<nav id="bottom-nav"><a href="#top">🏠<br>Home</a><a href="#forts">🏰<br>Forts</a><a href="#battles">⚔️<br>Battles</a><a href="#timeline">📜<br>Timeline</a><a href="#quiz">🧠<br>Quiz</a></nav>
+<script>
+(function(){
+// photos for gatha/timeline/sources cards by heading
+const queries={'Shivneri':'Shivneri Fort','Jijabai':'Jijabai','Shahaji':'Shahaji','Dadoji':'Dadoji Kondadev','Tukaram':'Tukaram','Ramdas':'Samarth Ramdas','Raireshwar':'Raireshwar','Pratapgad':'Pratapgad Fort','Pavan Khind':'Pavan Khind','Sinhagad':'Sinhagad Fort','Salher':'Salher Fort','Lal Mahal':'Lal Mahal Pune','Agra':'Agra Fort','Surat':'Surat','Kolhapur':'Panhala Fort','Umberkhind':'Umberkhind','Sangameshwar':'Sangameshwar','Purandar':'Purandar Fort','Jinji':'Gingee Fort','Bhavani':'Bhavani Talwar','Wagh Nakh':'Wagh nakh','Bahirji':'Bahirji Naik','Sindhudurg':'Sindhudurg Fort','Vijaydurg':'Vijaydurg Fort','Raigad':'Raigad Fort','Rajyabhishek':'Raigad Fort','Sabhasad':'Sabhasad Bakhar','Adnyapatra':'Ramchandra Pant Amatya'};
+document.querySelectorAll('h3,h4').forEach(async h=>{const key=Object.keys(queries).find(k=>h.textContent.includes(k));if(!key)return;const card=h.closest('div');if(!card||card.querySelector('img'))return;
+try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(queries[key]));if(!r.ok)return;const d=await r.json();const src=(d.thumbnail&&d.thumbnail.source);if(!src)return;
+const img=document.createElement('img');img.src=src;img.alt=h.textContent.trim();img.loading='lazy';img.style.cssText='width:100%;height:160px;object-fit:cover;border-radius:14px;margin-bottom:10px';h.parentElement.insertBefore(img,h);}catch(_){}});
+// Sahyadri 3D WebGL lazy
+const fortsSec=document.getElementById('forts');
+if(fortsSec){const wrap=document.createElement('div');wrap.innerHTML='<h3 style="font-family:Cinzel,serif;color:#7a1f2b">⛰️ Sahyadri 3D — Swarajya Yatra</h3><div id="sahyadri-3d"></div>';
+fortsSec.prepend(wrap);
+const io=new IntersectionObserver(async es=>{if(!es[0].isIntersecting)return;io.disconnect();
+const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=()=>{
+const el=document.getElementById('sahyadri-3d');const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x2a060a,10,40);
+const cam=new THREE.PerspectiveCamera(55,el.clientWidth/el.clientHeight,.1,100);cam.position.set(0,4,14);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,1.5));ren.setSize(el.clientWidth,el.clientHeight);el.appendChild(ren.domElement);
+const geo=new THREE.PlaneGeometry(36,14,90,36);const pos=geo.attributes.position;
+for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i);pos.setZ(i,Math.sin(x*.45)*1.6+Math.cos(y*.7+x*.2)*1.2+Math.random()*.35);}
+geo.computeVertexNormals();
+const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x14532d,flatShading:true,roughness:1}));mesh.rotation.x=-Math.PI/2.4;scene.add(mesh);
+scene.add(new THREE.AmbientLight(0xffe9a8,.75));const sun=new THREE.DirectionalLight(0xff9933,1.4);sun.position.set(6,10,6);scene.add(sun);
+const names=['Shivneri','Torna','Rajgad','Pratapgad','Sinhagad','Panhala','Sindhudurg','Vijaydurg','Raigad'];
+names.forEach((n,i)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(.28,.9,6),new THREE.MeshStandardMaterial({color:0xC9A227,emissive:0x8a6914}));m.position.set(-14+i*3.5,2.2+Math.sin(i)*.7,-1+Math.cos(i*1.3)*2);scene.add(m);});
+let t=0,run=true;new IntersectionObserver(e=>run=e[0].isIntersecting).observe(el);
+(function anim(){requestAnimationFrame(anim);if(!run)return;t+=.006;cam.position.x=Math.sin(t)*7;cam.position.y=4+Math.sin(t*1.7)*1.2;cam.lookAt(0,1,0);mesh.rotation.z=Math.sin(t*.5)*.05;ren.render(scene,cam);})();};
+document.head.appendChild(s);},{rootMargin:'400px'});io.observe(wrap);}
+})();
+</script>
+
 </body>
 </html>

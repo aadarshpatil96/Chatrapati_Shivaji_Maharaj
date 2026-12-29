@@ -1321,5 +1321,11 @@ new MutationObserver(()=>swap()).observe(document.body,{childList:true,subtree:t
 new MutationObserver(load).observe(document.body,{childList:true,subtree:true});load();})();
 
 </script>
+<script>
+(function(){const map={'Forts of Swarajya':'Raigad Fort','Battles & Strategy':'Battle of Pratapgad','Royal Weaponry':'Bhavani Talwar Shivaji','Maratha Navy':'Sindhudurg Fort'};
+document.querySelectorAll('h3').forEach(async h=>{const q=map[h.textContent.trim()];if(!q)return;const card=h.closest('a,div');const box=card&&card.parentElement?card.parentElement.querySelector('.h-40'):null;if(!box)return;
+try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q));if(r.ok){const d=await r.json();const src=(d.originalimage&&d.originalimage.source)||(d.thumbnail&&d.thumbnail.source);if(src)box.innerHTML='<img src="'+src+'" alt="'+h.textContent.trim()+' photo" class="w-full h-full object-cover">';}}catch(_){}});})();
+
+</script>
 </body>
 </html>

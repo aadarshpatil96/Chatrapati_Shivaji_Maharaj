@@ -1272,5 +1272,15 @@ let drag=null;ring.addEventListener('pointerdown',e=>{drag=e.clientX;});window.a
 setInterval(()=>{if(drag===null){angle-=step;show();}},4000);show();})();
 
 </script>
+<script>
+(function(){const people=["Shivaji","Shahaji","Jijabai","Sambhaji","Rajaram","Tarabai","Tanaji Malusare","Baji Prabhu Deshpande","Afzal Khan","Aurangzeb","Shaista Khan","Jai Singh","Moropant Pingale","Annaji Datto","Hambirrao Mohite","Netaji Palkar","Yesaji Kank","Baji Pasalkar","Kanhoji Jedhe","Murarbaji Deshpande","Firangoji Narsala","Kondaji Farzand","Bahirji Naik","Ramchandra Pant Amatya","Dadoji Kondadev","Soyarabai","Saibai","Putalabai","Sakvarbai","Lakshmibai","Ahilyabai Holkar","Mahadji Shinde","Nana Fadnavis","Bajirao","Chimaji Appa","Sadashivrao Bhau","Vishwasrao","Malharrao Holkar","Raghuji Bhosale","Santaji Ghorpade","Dhanaji Jadhav","Parshuram Trimbak","Balaji Vishwanath","Shahu","Sambhaji Maharaj","Rajaram Maharaj"];
+const cache={};
+async function photo(name){if(cache[name]!==undefined)return cache[name];try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name));if(r.ok){const d=await r.json();cache[name]=(d.thumbnail&&d.thumbnail.source)||null;return cache[name];}}catch(_){}cache[name]=null;return null;}
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;const p=n.parentElement;if(!p||['SCRIPT','STYLE','TEXTAREA','INPUT'].includes(p.tagName))return NodeFilter.FILTER_REJECT;return people.some(x=>n.nodeValue.includes(x))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+const done=new Set();
+nodes.slice(0,300).forEach(async n=>{const name=people.find(x=>n.nodeValue.includes(x));if(!name||done.has(n.parentElement))return;done.add(n.parentElement);const src=await photo(name);if(!src)return;const img=document.createElement('img');img.src=src;img.alt=name;img.title=name;img.loading='lazy';img.style.cssText='width:44px;height:44px;object-fit:cover;border-radius:50%;border:2px solid #C9A227;display:inline-block;vertical-align:middle;margin-right:8px;';n.parentElement.insertBefore(img,n);});})();
+
+</script>
 </body>
 </html>

@@ -153,7 +153,7 @@
  </nav>
  <button id="admin-btn" style="background: rgb(122, 31, 43); color: rgb(255, 255, 255); border: 0px; padding: 10px 16px; border-radius: 999px; font-weight: 700;">Admin Login</button>
 </div>
-<div id="admin-modal" style="display: none; position: fixed; inset: 0px; z-index: 200; background: rgba(0, 0, 0, 0.6); align-items: center; justify-content: center; padding: 16px;">
+<div id="admin-modal" style="display: flex; position: fixed; inset: 0px; z-index: 200; background: rgba(0, 0, 0, 0.6); align-items: center; justify-content: center; padding: 16px;">
  <div style="background:#fff;border-radius:20px;padding:24px;max-width:520px;width:100%">
   <h3 style="margin:0 0 8px;color:#7a1f2b">Admin Login</h3>
   <p style="font-size:14px">Email: <b>shindeaadarsh759@gmail.com</b><br>Password me apna <b>GitHub token</b> dalo — usi se website change save hoga. OTP static website par nahi hota.</p>
@@ -313,25 +313,25 @@ if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',no
   <!-- ==================== 5. 3-PILLAR ANIMATED COUNTER STRIP ==================== -->
   <section class="bg-cream border-b border-gold/30 py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="reveal bg-white rounded-2xl p-6 border border-gold/40 shadow-sm hover:shadow-md transition flex items-start gap-4">
+      <div class="reveal bg-white rounded-2xl p-6 border border-gold/40 shadow-sm hover:shadow-md transition flex items-start gap-4 visible">
         <div class="w-12 h-12 rounded-xl bg-maroon text-goldLight flex items-center justify-center shrink-0 font-cinzel font-bold text-lg">⛰</div>
         <div>
-          <div class="font-cinzel text-3xl font-extrabold text-maroon"><span class="counter" data-target="300" data-suffix="+" style="">0</span></div>
+          <div class="font-cinzel text-3xl font-extrabold text-maroon"><span class="counter" data-target="300" data-suffix="+" style="">300+</span></div>
           <h3 class="font-cinzel font-bold text-base text-ink mt-0.5" style="">Hill &amp; Sea Forts</h3>
           <p class="text-xs sm:text-sm text-ink/75 mt-1" style="">Interconnected Sahyadri &amp; Konkan defensive strongholds of Swarajya.</p>
         </div>
       </div>
 
-      <div class="reveal bg-white rounded-2xl p-6 border border-gold/40 shadow-sm hover:shadow-md transition flex items-start gap-4" style="transition-delay: 100ms;">
+      <div class="reveal bg-white rounded-2xl p-6 border border-gold/40 shadow-sm hover:shadow-md transition flex items-start gap-4 visible" style="transition-delay: 100ms;">
         <div class="w-12 h-12 rounded-xl bg-maroon text-goldLight flex items-center justify-center shrink-0 font-cinzel font-bold text-lg">♕</div>
         <div>
-          <div class="font-cinzel text-3xl font-extrabold text-maroon"><span class="counter" data-target="8" data-suffix="" style="">0</span></div>
+          <div class="font-cinzel text-3xl font-extrabold text-maroon"><span class="counter" data-target="8" data-suffix="" style="">8</span></div>
           <h3 class="font-cinzel font-bold text-base text-ink mt-0.5" style="">Ashtapradhan Ministers</h3>
           <p class="text-xs sm:text-sm text-ink/75 mt-1" style="">Meritocratic sovereign cabinet governing finance, justice, defense &amp; diplomacy.</p>
         </div>
       </div>
 
-      <div class="reveal bg-white rounded-2xl p-6 border border-gold/40 shadow-sm hover:shadow-md transition flex items-start gap-4" style="transition-delay: 200ms;">
+      <div class="reveal bg-white rounded-2xl p-6 border border-gold/40 shadow-sm hover:shadow-md transition flex items-start gap-4 visible" style="transition-delay: 200ms;">
         <div class="w-12 h-12 rounded-xl bg-maroon text-goldLight flex items-center justify-center shrink-0 font-cinzel font-bold text-lg">⚓</div>
         <div>
           <div class="font-cinzel text-3xl font-extrabold text-maroon"><span class="counter" data-target="60" data-suffix="+" style="">0</span></div>
@@ -345,7 +345,7 @@ if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',no
   <!-- ==================== 6. 4-CARD INTERACTIVE CHAPTERS GRID ==================== -->
   <section class="py-14 bg-cream">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 visible">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.2em] text-maroon" style="">Curated Chapters</span>
           <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-ink mt-1" style="">Pillars of the Maratha Empire</h2>
@@ -355,7 +355,7 @@ if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',no
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Card 1 -->
-        <button onclick="jumpToSection('forts')" class="reveal group text-left rounded-2xl overflow-hidden bg-white border border-gold/35 hover:border-gold shadow-sm hover:shadow-xl transition-all duration-300" style="">
+        <button onclick="jumpToSection('forts')" class="reveal group text-left rounded-2xl overflow-hidden bg-white border border-gold/35 hover:border-gold shadow-sm hover:shadow-xl transition-all duration-300 visible" style="">
           <div class="h-40 overflow-hidden relative bg-sahyadri">
             <svg viewBox="0 0 320 180" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
               <rect width="320" height="180" fill="#1E4620"></rect>
@@ -377,7 +377,7 @@ if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',no
         </button>
 
         <!-- Card 2 -->
-        <button onclick="jumpToSection('gatha', 'battles')" class="reveal group text-left rounded-2xl overflow-hidden bg-white border border-gold/35 hover:border-gold shadow-sm hover:shadow-xl transition-all duration-300" style="transition-delay: 80ms;">
+        <button onclick="jumpToSection('gatha', 'battles')" class="reveal group text-left rounded-2xl overflow-hidden bg-white border border-gold/35 hover:border-gold shadow-sm hover:shadow-xl transition-all duration-300 visible" style="transition-delay: 80ms;">
           <div class="h-40 overflow-hidden relative bg-maroon">
             <svg viewBox="0 0 320 180" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
               <rect width="320" height="180" fill="#5C1118"></rect>
@@ -398,7 +398,7 @@ if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',no
         </button>
 
         <!-- Card 3 -->
-        <button onclick="jumpToSection('gatha', 'weaponry')" class="reveal group text-left rounded-2xl overflow-hidden bg-white border border-gold/35 hover:border-gold shadow-sm hover:shadow-xl transition-all duration-300" style="transition-delay: 160ms;">
+        <button onclick="jumpToSection('gatha', 'weaponry')" class="reveal group text-left rounded-2xl overflow-hidden bg-white border border-gold/35 hover:border-gold shadow-sm hover:shadow-xl transition-all duration-300 visible" style="transition-delay: 160ms;">
           <div class="h-40 overflow-hidden relative bg-[#2A1614]">
             <svg viewBox="0 0 320 180" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
               <rect width="320" height="180" fill="#2A1614"></rect>
@@ -419,7 +419,7 @@ if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',no
         </button>
 
         <!-- Card 4 -->
-        <button onclick="jumpToSection('gatha', 'navy')" class="reveal group text-left rounded-2xl overflow-hidden bg-white border border-gold/35 hover:border-gold shadow-sm hover:shadow-xl transition-all duration-300" style="transition-delay: 240ms;">
+        <button onclick="jumpToSection('gatha', 'navy')" class="reveal group text-left rounded-2xl overflow-hidden bg-white border border-gold/35 hover:border-gold shadow-sm hover:shadow-xl transition-all duration-300 visible" style="transition-delay: 240ms;">
           <div class="h-40 overflow-hidden relative bg-[#132A38]">
             <svg viewBox="0 0 320 180" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
               <rect width="320" height="180" fill="#132A38"></rect>
@@ -446,7 +446,7 @@ if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',no
   <!-- ==================== 7. DEEP ENCYCLOPEDIC SWARAJYA GATHA (5 TABS) ==================== -->
   <section id="gatha" class="py-16 sm:py-20 bg-cream border-t border-gold/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="reveal text-center max-w-3xl mx-auto mb-10">
+      <div class="reveal text-center max-w-3xl mx-auto mb-10 visible">
         <span class="text-xs font-bold uppercase tracking-[0.22em] text-maroon" style="">Encyclopedic Historical Archive</span>
         <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-ink mt-2" style="">Swarajya Gatha — Complete Chronicle</h2>
         <div class="mt-4 flex items-center justify-center gap-3">
@@ -849,7 +849,7 @@ if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',no
   <!-- ==================== 8. INTERACTIVE SAHYADRI FORT EXPLORER (#F5F2EB & #1E4620) ==================== -->
   <section id="forts" class="py-16 sm:py-24 bg-parchment border-t border-sahyadri/20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="reveal text-center max-w-3xl mx-auto mb-10">
+      <div class="reveal text-center max-w-3xl mx-auto mb-10 visible">
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sahyadri/10 text-sahyadri text-xs font-bold uppercase tracking-widest" style="">
           Western Ghats &amp; Konkan Coast
         </span>
@@ -890,20 +890,392 @@ if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',no
         <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-sahyadriDark mb-2" style="">🏰 Top Forts — 3D View</h3>
         <p class="text-sm text-ink/70 mb-4" style="">Card ko drag / touch karke ghumao — 3D me dekho!</p>
         <div id="fort3d-stage" style="perspective:1200px;overflow:hidden;padding:30px 0;">
-          <div id="fort3d-ring" style="position: relative; width: 220px; height: 280px; margin: 0px auto; transform-style: preserve-3d; transition: transform 0.1s linear; cursor: grab; touch-action: pan-y; transform: rotateY(-80deg);"><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(0deg) translateZ(340px);"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Raigadh.jpg" alt="Raigad Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Raigad Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(40deg) translateZ(340px);"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pratapgad_Fort_views_from_and_around_-_vrvbsatara102k23iph_(762).jpg?width=1000" alt="Pratapgad Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Pratapgad Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(80deg) translateZ(340px);"><img src="https://www.tusktravel.com/blog/wp-content/uploads/2020/04/Sinhagad-Fort-Pune.jpg" alt="Sinhagad Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Sinhagad Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(120deg) translateZ(340px);"><img src="https://www.tusktravel.com/blog/wp-content/uploads/2024/03/Sindhudurg-Fort-Maharashtra-1024x665.jpeg" alt="Sindhudurg Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Sindhudurg Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(160deg) translateZ(340px);"><img src="https://www.tusktravel.com/blog/wp-content/uploads/2023/06/Rajgad-Fort-Pune-Maharashtra-1024x576.jpg" alt="Rajgad Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Rajgad Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(200deg) translateZ(340px);"><img src="https://maharashtratourism.gov.in/wp-content/uploads/2024/11/Shivneri-Fort-2.jpg" alt="Shivneri Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Shivneri Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(240deg) translateZ(340px);"><img src="https://durgbhumi.com/images/attraction/03.png" alt="Torna Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Torna Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(280deg) translateZ(340px);"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Panhala_fort_entrance2.jpg?width=1000" alt="Panhala Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Panhala Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(320deg) translateZ(340px);"><img src="https://travelmail.in/wp-content/uploads/2026/02/1772099380_Vijaydurg-Fort_03-1024x575.jpg" alt="Vijaydurg Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Vijaydurg Fort</div></div></div>
+          <div id="fort3d-ring" style="position: relative; width: 220px; height: 280px; margin: 0px auto; transform-style: preserve-3d; transition: transform 0.1s linear; cursor: grab; touch-action: pan-y; transform: rotateY(-320deg);"><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(0deg) translateZ(340px);"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Raigadh.jpg" alt="Raigad Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Raigad Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(40deg) translateZ(340px);"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pratapgad_Fort_views_from_and_around_-_vrvbsatara102k23iph_(762).jpg?width=1000" alt="Pratapgad Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Pratapgad Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(80deg) translateZ(340px);"><img src="https://www.tusktravel.com/blog/wp-content/uploads/2020/04/Sinhagad-Fort-Pune.jpg" alt="Sinhagad Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Sinhagad Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(120deg) translateZ(340px);"><img src="https://www.tusktravel.com/blog/wp-content/uploads/2024/03/Sindhudurg-Fort-Maharashtra-1024x665.jpeg" alt="Sindhudurg Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Sindhudurg Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(160deg) translateZ(340px);"><img src="https://www.tusktravel.com/blog/wp-content/uploads/2023/06/Rajgad-Fort-Pune-Maharashtra-1024x576.jpg" alt="Rajgad Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Rajgad Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(200deg) translateZ(340px);"><img src="https://maharashtratourism.gov.in/wp-content/uploads/2024/11/Shivneri-Fort-2.jpg" alt="Shivneri Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Shivneri Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(240deg) translateZ(340px);"><img src="https://durgbhumi.com/images/attraction/03.png" alt="Torna Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Torna Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(280deg) translateZ(340px);"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Panhala_fort_entrance2.jpg?width=1000" alt="Panhala Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Panhala Fort</div></div><div style="position: absolute; inset: 0px; border-radius: 18px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.35) 0px 18px 40px; backface-visibility: hidden; background: rgb(255, 255, 255); transform: rotateY(320deg) translateZ(340px);"><img src="https://travelmail.in/wp-content/uploads/2026/02/1772099380_Vijaydurg-Fort_03-1024x575.jpg" alt="Vijaydurg Fort" style="width: 100%; height: 220px; object-fit: cover;"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">Vijaydurg Fort</div></div></div>
         </div>
         <div class="flex justify-center gap-3 mt-2">
           <button id="fort3d-prev" class="px-5 py-2.5 rounded-xl bg-sahyadri text-parchment font-semibold" style="">◀ Peeche</button>
           <button id="fort3d-next" class="px-5 py-2.5 rounded-xl bg-sahyadri text-parchment font-semibold" style="">Aage ▶</button>
         </div>
-        <p id="fort3d-name" class="text-center font-cinzel font-bold text-maroon mt-3" style="">Sinhagad Fort</p>
+        <p id="fort3d-name" class="text-center font-cinzel font-bold text-maroon mt-3" style="">Vijaydurg Fort</p>
       </div>
       <!-- All 300+ forts with photos (added) -->
       <div class="mb-10" id="all-forts">
         <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-sahyadriDark mb-2" style="">🚩 All 300+ Forts &amp; Photos</h3>
         <p class="text-sm text-ink/70 mb-4" style="">Maharashtra ke 300+ kille — photo ke saath. Search karo, scroll karo, photo load hoti jayegi.</p>
         <input id="all-fort-search" type="text" placeholder="Search 300+ forts..." class="w-full max-w-md px-4 py-2.5 rounded-xl bg-white border border-sahyadri/25 mb-4">
-        <div id="all-fort-grid" class="grid grid-cols-1 gap-4"><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ahmednagar Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ajobagad Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ajinkyatara</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Akluj Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Akola Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Alang Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ambolgad Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Anjaneri Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Anjanvel Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ankai Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Antur Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Arnala fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Asava Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Asheri Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Avandha Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Avchitgad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bahadur Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Balapur Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ballarpur Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bankot fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Belapur Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhagwantgad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhairavgad Moroshi</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhairavgad Shirpunje</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhairavgad Kothale</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhairavgad Mandave</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhamer</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bharatgad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhaskargad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhawangad Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhivgad Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhorgiri fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhudargad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhupatgad Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhushangad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Birwadi fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bitangad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bombay Castle</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Castella de Aguada</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Chanda Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure></div>
+        <div id="all-fort-grid" class="grid grid-cols-1 gap-4"><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Ahmednagar_Fort_Main_Gate.jpg/3840px-Ahmednagar_Fort_Main_Gate.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="Ahmednagar Fort photo" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl&quot;&gt;🚩&lt;/div&gt;'" class="w-full h-64 object-cover"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0px 12px 12px;"><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/Commons-logo.svg/960px-Commons-logo.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ahmednagar Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Ahmednagar_Fort_Ditch.jpg/960px-Ahmednagar_Fort_Ditch.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ahmednagar Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Ahmednagar_Fort_Main_Gate.jpg/960px-Ahmednagar_Fort_Main_Gate.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ahmednagar Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Ahmednagar_fort.jpg/960px-Ahmednagar_fort.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ahmednagar Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"></div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ahmednagar Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">The Ahmednagar Fort is located close to the Bhingar Nala near Ahmednagar in Maharashtra state western India. It was the headquarters of the Ahmednagar Sultanate. In 1803, it was taken by the British during the Second Anglo-Maratha War. It was used as a prison during the British Raj. Currently, the fort is under the administration of the Armoured Corps of the Indian Army. Ahmednagar Fort Maharashtra ke Sahyadri aur Konkan kshetra ka ek mahatvapurn killa hai. Chhatrapati Shivaji Maharaj ke Hindavi Swarajya me in killon ka bahut bada yogdan tha. Ye kille sirf ladai ke liye nahi the, balki prashasan, khajana, ann bhandar, sainik chhavni aur aas-paas ke gaon ki suraksha ka kendra bhi the. Kille ki unchai, majboot tatbandi, darwaze, buruj, paani ke tanke aur mandir us samay ki yuddh kala aur vastukala ko dikhate hain. Mansoon me ye kille hare-bhare ho jate hain aur trekking ke liye prasiddh hain. Aaj ye kille Maharashtra ki shaan, Maratha itihas ki pehchan aur yuvaon ke liye prerna ka sthan hain. Har killa apne saath veerta, balidan aur Swarajya ki kahani liye hue hai, isliye inka sanrakshan aur jankari dono bahut zaroori hain. Yahan aane wale paryatak itihas ko paas se mehsoos karte hain aur Maharaj ke samay ki jeevan shaili, yuddh neeti aur durg vyavastha ko samajhte hain.</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ajobagad Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">The mountainous districts of Western Maharashtra are dotted with the ruins of hundreds of mountain forts mainly from the Deccan sultanates and the Maratha Empire eras. Some such as Daulatabad fort are even older. These forts and the surrounding hills are popular among people interested in trekking, hiking, and heritage tourism related to the life and times of Shivaji Maharaj, the founder of the Maratha Empire. Notable forts popular with tourists include Shivneri Fort, Rajgad, Sinhagad, Raigad Fort, and Pratapgad. A group of 11 such forts in Maharashtra along with one fort in Tamil Nadu, officially called the Maratha Military Landscapes of India, were recognised as a UNESCO World Heritage Site in the year 2025. 
+
+Many, if not most of these forts were destroyed by the British after they defeated the Maratha empire. In order to stop the defeated Maratha forces from regrouping by taking refuge in the mountain forts, the then British governor of Bombay Presidency, Mountstuart Elphinstone ordered most of these forts to be demolished, and all that remains today is ruins. 
+
+Jamgaon Fort
+Jamner Fort
+Jangali Jayagad, Janjira fort (Raigad)
+Javlya fort
+Jivdhan
+Kaladgad
+Kalanandigad
+Kalavantin Durg
+Kaldurg Fort
+Kalyangad/ Nandgiri
+Kamalgad
+Kamandurg Fort
+Kandhar Fort
+Kanchana Fort
+Kanhera Fort (Chalisgaon), (Jalgaon)
+Kankrala
+Karnala Fort
+Kavnai fort
+Kelve Fort
+Kenjalgad
+Khanderi
+Kharda / Shivpattan Fort
+Kohoj Fort
+Kolaba Fort
+Koldher Fort
+Konkan Diva Fort
+Korigad
+Korlai Fort
+Kothaligad / Bhairavgad (Kothali)
+Kulang Fort
+Kunjargad
+Kurdugad
+Laling fort
+Lingana
+Lohagad
+Machindragad
+Machnur Fort
+Madangad Fort
+Madh Fort
+Mahim Fort
+Mahimangad
+Mahipalgad
+Mahipatgad
+Mahuli
+Mahur Fort
+Mailagad Fort (Buldhana district)
+Makrandgad
+Malanggad
+Malegaon fort
+Malhargad/Sonori Fort
+Manaranjan Fort
+Mandangad fort
+Mangad Fort/Fort Mangad
+Mangalgad/ Kangori fort
+Mangi-Tungi
+Manikgad (Chandrapur)
+Manikgad (Raigad)
+Manjarsubha Fort
+Mankigad fort
+Manohargad-Mansantoshgad
+Markanda Fort
+Mazagon Fort
+Metghar Fort, Nashik
+Mohandar fort/Shidka fort
+Mohangad
+Mora fort
+Morgiri Fort
+Mrugagad
+Mulher
+Naldurg Fort
+Nanded fort
+Nandoshi fort
+Narayangad
+Narnala
+Narsimhagad
+Nhavigad
+Nimgiri-Hanumantgad fort
+Nivati fort
+Pabargad
+Padargad
+Padmadurg
+Padmdurang fort
+Palashi Fort
+Palgad
+Pandavgad
+Panhala Fort
+Paranda Fort
+Pargadh
+Parola Fort
+Patta Fort
+Pavangad
+Pemgiri Fort/ Shahagad
+Pimpalgaon Raja Fort, (Buldhana)
+Pimpaldoh Fort, (Buldhana)
+Pisola fort
+Prabalgad
+Prachitgad
+Pratapgad
+Purandar fort
+Purnagad
+Raigad Fort
+Raireshwar
+Rajgad Fort
+Rajdher fort
+Ramshej fort
+Ramtek
+Rangana Fort
+Rasalgad
+Ratandurg fort
+Ratangad
+Ratnagiri
+Ravlya Fort
+Revdanda fort
+Riwa Fort
+Rohida fort
+Sagargad
+Sajjangad
+Sakharkherda Fort, (Buldhana)
+Sakshigad
+Salher
+Salota fort
+Samangad
+Sangram Durg
+Santoshgad
+Sarasgad
+Sarjekot fort
+Sewri Fort
+Shaniwar Wada
+Shirgaon Fort
+Shivgad
+Shivneri
+Shrivardhan Fort
+Siddhagad
+Sindhudurg Fort
+Saurabh Fort
+Sinhagad
+Sion Hillock Fort
+Sitabuldi Fort
+Solapur Fort (Solapur)
+Sondai fort
+Songir
+Songiri
+Sudhagad
+Sumargad
+Surgad
+Suvarnadurg
+Tailbaila fort
+Takmak fort
+Talagad
+Tandulwadi fort
+Tankai fort
+Tarapur fort
+Terekhol Fort
+Thalner
+Tikona
+Tipagad (Gadchiroli)
+Torna Fort
+Tringalwadi
+Trymbakgad
+Tung Fort
+Udgir Fort
+Underi
+Vaghera Fort
+Vairagad Fort
+Vairatgad Fort
+Vajragad
+Vandan Fort (Satara)
+Vardhangad Fort
+Varugad
+Vasai Fort/Bassein Fort
+Vasantgad
+Vasota Fort/Vyaghragad
+Vijaydurg Fort
+Vijaygad Fort
+Vikatgad
+Virathan Fort
+Visapur Fort
+Vishalgad/Khelna Fort
+Worli Fort
+Yashwantgad Fort
+
+ Ajobagad Fort Maharashtra ke Sahyadri aur Konkan kshetra ka ek mahatvapurn killa hai. Chhatrapati Shivaji Maharaj ke Hindavi Swarajya me in killon ka bahut bada yogdan tha. Ye kille sirf ladai ke liye nahi the, balki prashasan, khajana, ann bhandar, sainik chhavni aur aas-paas ke gaon ki suraksha ka kendra bhi the. Kille ki unchai, majboot tatbandi, darwaze, buruj, paani ke tanke aur mandir us samay ki yuddh kala aur vastukala ko dikhate hain. Mansoon me ye kille hare-bhare ho jate hain aur trekking ke liye prasiddh hain. Aaj ye kille Maharashtra ki shaan, Maratha itihas ki pehchan aur yuvaon ke liye prerna ka sthan hain. Har killa apne saath veerta, balidan aur Swarajya ki kahani liye hue hai, isliye inka sanrakshan aur jankari dono bahut zaroori hain. Yahan aane wale paryatak itihas ko paas se mehsoos karte hain aur Maharaj ke samay ki jeevan shaili, yuddh neeti aur durg vyavastha ko samajhte hain.</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Main_Gateway%2C_Ajinkyatara_02.jpg/3840px-Main_Gateway%2C_Ajinkyatara_02.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="Ajinkyatara photo" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl&quot;&gt;🚩&lt;/div&gt;'" class="w-full h-64 object-cover"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0px 12px 12px;"><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/9/99/Question_book-new.svg/960px-Question_book-new.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ajinkyatara photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/960px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ajinkyatara photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/Commons-logo.svg/960px-Commons-logo.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ajinkyatara photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Codex_icon_map_color-base.svg/960px-Codex_icon_map_color-base.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ajinkyatara photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"></div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ajinkyatara</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Ajinkyatara Fort, also known as the "Fort of the Sapta-Rishi," is a historical hill fort located on Ajinkyatara Mountain, one of the seven mountains surrounding the city of Satara in the Sahyadri Mountains of Maharashtra, India. Situated at an altitude of 3,300 feet, the fort overlooks Satara City and is considered one of the major heritage sites in Maharashtra. Ajinkyatara Maharashtra ke Sahyadri aur Konkan kshetra ka ek mahatvapurn killa hai. Chhatrapati Shivaji Maharaj ke Hindavi Swarajya me in killon ka bahut bada yogdan tha. Ye kille sirf ladai ke liye nahi the, balki prashasan, khajana, ann bhandar, sainik chhavni aur aas-paas ke gaon ki suraksha ka kendra bhi the. Kille ki unchai, majboot tatbandi, darwaze, buruj, paani ke tanke aur mandir us samay ki yuddh kala aur vastukala ko dikhate hain. Mansoon me ye kille hare-bhare ho jate hain aur trekking ke liye prasiddh hain. Aaj ye kille Maharashtra ki shaan, Maratha itihas ki pehchan aur yuvaon ke liye prerna ka sthan hain. Har killa apne saath veerta, balidan aur Swarajya ki kahani liye hue hai, isliye inka sanrakshan aur jankari dono bahut zaroori hain. Yahan aane wale paryatak itihas ko paas se mehsoos karte hain aur Maharaj ke samay ki jeevan shaili, yuddh neeti aur durg vyavastha ko samajhte hain.</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0px 12px 12px;"><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/960px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Akluj Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Codex_icon_map_color-base.svg/960px-Codex_icon_map_color-base.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Akluj Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_the_Maratha_Empire.svg/960px-Flag_of_the_Maratha_Empire.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Akluj Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Fort_template.svg/960px-Fort_template.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Akluj Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"></div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Akluj Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">This fort was built by Yadav king Raja Singhan in the 13th century. In that period, this fort was completely destroyed in the war. The history of this fort is not very long and its middle history almost vanished in that period. In history that mentioned (In Moghal period it was also known as Asadnagar) Sambhaji along with 26 others was captured by Mukarrab Khan from Sangameshwar and brought to this fort
+The fort was ruled by Bahmani Kingdom, Sultanate of Bijapur, Mughal Empire, and Maratha Empire. During mughal period, fort Bahadurgarh and this fort are used to rule by Aurangzeb's subhedar Bahadur Khan of Deccan. Later it is mentioned that Ranmastkhan become the killedar. In 1679, Diler Khan and Sambhaji Maharaj lived for 4 months. Aurangzeb stayed in this fort from 14 December 1688 to 15 February 1689. In that period, Maharashtra Gazetteer that changed to asadpur for celebrating happiness when he came to know that were Chatrapati Sambhaji maharaj was captured by Mukkarrabkhan at Sangmeshwar. History also mentions that Baji Rao II were lived for three month's after British overthrew the peshava. Apart from this, it is also recorded that, the British governor Lord Dalhousie also stayed here for some time.
+Akluj Fort  ( Marathi: अकलूज  किल्ला ) is a fort located 115km from Solapur, in Solapur district, of Maharashtra. This fort is an important fort in Solapur district. The fort restoration is done by the Shree Dinkarrao Thopte and Avinash Thopte with the help of local people. The fort is now also called Shiv shrushti. Akluj Fort Maharashtra ke Sahyadri aur Konkan kshetra ka ek mahatvapurn killa hai. Chhatrapati Shivaji Maharaj ke Hindavi Swarajya me in killon ka bahut bada yogdan tha. Ye kille sirf ladai ke liye nahi the, balki prashasan, khajana, ann bhandar, sainik chhavni aur aas-paas ke gaon ki suraksha ka kendra bhi the. Kille ki unchai, majboot tatbandi, darwaze, buruj, paani ke tanke aur mandir us samay ki yuddh kala aur vastukala ko dikhate hain. Mansoon me ye kille hare-bhare ho jate hain aur trekking ke liye prasiddh hain. Aaj ye kille Maharashtra ki shaan, Maratha itihas ki pehchan aur yuvaon ke liye prerna ka sthan hain. Har killa apne saath veerta, balidan aur Swarajya ki kahani liye hue hai, isliye inka sanrakshan aur jankari dono bahut zaroori hain. Yahan aane wale paryatak itihas ko paas se mehsoos karte hain aur Maharaj ke samay ki jeevan shaili, yuddh neeti aur durg vyavastha ko samajhte hain.</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Akola_Fort.png?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail_unscaled" alt="Akola Fort photo" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl&quot;&gt;🚩&lt;/div&gt;'" class="w-full h-64 object-cover"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0px 12px 12px;"><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/9/99/Question_book-new.svg/960px-Question_book-new.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Akola Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Akola_Fort.png/960px-Akola_Fort.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Akola Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Codex_icon_map_color-base.svg/960px-Codex_icon_map_color-base.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Akola Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/India_Maharashtra_location_map.svg/960px-India_Maharashtra_location_map.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Akola Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"></div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Akola Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Akola Fort was built by Govind Appaji in 780 AD. It also called Korbandh before invaded by Asad khan, Later name was changed to Asadgadh in 1697 along with the Narnala and Akot forts forms the major fortifications of the Akola district Former name Beraar Province, Maharashtra, India. Akola Fort Maharashtra ke Sahyadri aur Konkan kshetra ka ek mahatvapurn killa hai. Chhatrapati Shivaji Maharaj ke Hindavi Swarajya me in killon ka bahut bada yogdan tha. Ye kille sirf ladai ke liye nahi the, balki prashasan, khajana, ann bhandar, sainik chhavni aur aas-paas ke gaon ki suraksha ka kendra bhi the. Kille ki unchai, majboot tatbandi, darwaze, buruj, paani ke tanke aur mandir us samay ki yuddh kala aur vastukala ko dikhate hain. Mansoon me ye kille hare-bhare ho jate hain aur trekking ke liye prasiddh hain. Aaj ye kille Maharashtra ki shaan, Maratha itihas ki pehchan aur yuvaon ke liye prerna ka sthan hain. Har killa apne saath veerta, balidan aur Swarajya ki kahani liye hue hai, isliye inka sanrakshan aur jankari dono bahut zaroori hain. Yahan aane wale paryatak itihas ko paas se mehsoos karte hain aur Maharaj ke samay ki jeevan shaili, yuddh neeti aur durg vyavastha ko samajhte hain.</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Alang_Traverse_1.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail_unscaled" alt="Alang Fort photo" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl&quot;&gt;🚩&lt;/div&gt;'" class="w-full h-64 object-cover"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0px 12px 12px;"><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/960px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Alang Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Alang_Construction.jpg/960px-Alang_Construction.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Alang Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Alang_Curvature.jpg/960px-Alang_Curvature.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Alang Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Alang_Steps.jpg/960px-Alang_Steps.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Alang Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"></div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Alang Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Alang Fort (also known as Alangad or Alang) is a fort located in the Kalsubai range of the Western Ghats mountains, Nashik, (Maharashtra, India). Alang Fort, Madangad Fort, Kulang Fort, and the trek connecting them are known as Alang, Madan, and Kulang (AMK). Alang Fort is regarded as one of the most difficult places to reach in the region. As the Maharashtra Culture Government website notes, "Alang-Madan-Kurland is one of Maharashtra's most challenging treks, especially because of its challenging stretches of water and dense forests." This route is suitable for experienced mountaineers. While the forts are difficult to access because of heavy local rains and poorly marked trails, they remain a popular tourist destination. Alang Fort Maharashtra ke Sahyadri aur Konkan kshetra ka ek mahatvapurn killa hai. Chhatrapati Shivaji Maharaj ke Hindavi Swarajya me in killon ka bahut bada yogdan tha. Ye kille sirf ladai ke liye nahi the, balki prashasan, khajana, ann bhandar, sainik chhavni aur aas-paas ke gaon ki suraksha ka kendra bhi the. Kille ki unchai, majboot tatbandi, darwaze, buruj, paani ke tanke aur mandir us samay ki yuddh kala aur vastukala ko dikhate hain. Mansoon me ye kille hare-bhare ho jate hain aur trekking ke liye prasiddh hain. Aaj ye kille Maharashtra ki shaan, Maratha itihas ki pehchan aur yuvaon ke liye prerna ka sthan hain. Har killa apne saath veerta, balidan aur Swarajya ki kahani liye hue hai, isliye inka sanrakshan aur jankari dono bahut zaroori hain. Yahan aane wale paryatak itihas ko paas se mehsoos karte hain aur Maharaj ke samay ki jeevan shaili, yuddh neeti aur durg vyavastha ko samajhte hain.</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ambolgad Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">The mountainous districts of Western Maharashtra are dotted with the ruins of hundreds of mountain forts mainly from the Deccan sultanates and the Maratha Empire eras. Some such as Daulatabad fort are even older. These forts and the surrounding hills are popular among people interested in trekking, hiking, and heritage tourism related to the life and times of Shivaji Maharaj, the founder of the Maratha Empire. Notable forts popular with tourists include Shivneri Fort, Rajgad, Sinhagad, Raigad Fort, and Pratapgad. A group of 11 such forts in Maharashtra along with one fort in Tamil Nadu, officially called the Maratha Military Landscapes of India, were recognised as a UNESCO World Heritage Site in the year 2025. 
+
+Many, if not most of these forts were destroyed by the British after they defeated the Maratha empire. In order to stop the defeated Maratha forces from regrouping by taking refuge in the mountain forts, the then British governor of Bombay Presidency, Mountstuart Elphinstone ordered most of these forts to be demolished, and all that remains today is ruins. 
+
+Jamgaon Fort
+Jamner Fort
+Jangali Jayagad, Janjira fort (Raigad)
+Javlya fort
+Jivdhan
+Kaladgad
+Kalanandigad
+Kalavantin Durg
+Kaldurg Fort
+Kalyangad/ Nandgiri
+Kamalgad
+Kamandurg Fort
+Kandhar Fort
+Kanchana Fort
+Kanhera Fort (Chalisgaon), (Jalgaon)
+Kankrala
+Karnala Fort
+Kavnai fort
+Kelve Fort
+Kenjalgad
+Khanderi
+Kharda / Shivpattan Fort
+Kohoj Fort
+Kolaba Fort
+Koldher Fort
+Konkan Diva Fort
+Korigad
+Korlai Fort
+Kothaligad / Bhairavgad (Kothali)
+Kulang Fort
+Kunjargad
+Kurdugad
+Laling fort
+Lingana
+Lohagad
+Machindragad
+Machnur Fort
+Madangad Fort
+Madh Fort
+Mahim Fort
+Mahimangad
+Mahipalgad
+Mahipatgad
+Mahuli
+Mahur Fort
+Mailagad Fort (Buldhana district)
+Makrandgad
+Malanggad
+Malegaon fort
+Malhargad/Sonori Fort
+Manaranjan Fort
+Mandangad fort
+Mangad Fort/Fort Mangad
+Mangalgad/ Kangori fort
+Mangi-Tungi
+Manikgad (Chandrapur)
+Manikgad (Raigad)
+Manjarsubha Fort
+Mankigad fort
+Manohargad-Mansantoshgad
+Markanda Fort
+Mazagon Fort
+Metghar Fort, Nashik
+Mohandar fort/Shidka fort
+Mohangad
+Mora fort
+Morgiri Fort
+Mrugagad
+Mulher
+Naldurg Fort
+Nanded fort
+Nandoshi fort
+Narayangad
+Narnala
+Narsimhagad
+Nhavigad
+Nimgiri-Hanumantgad fort
+Nivati fort
+Pabargad
+Padargad
+Padmadurg
+Padmdurang fort
+Palashi Fort
+Palgad
+Pandavgad
+Panhala Fort
+Paranda Fort
+Pargadh
+Parola Fort
+Patta Fort
+Pavangad
+Pemgiri Fort/ Shahagad
+Pimpalgaon Raja Fort, (Buldhana)
+Pimpaldoh Fort, (Buldhana)
+Pisola fort
+Prabalgad
+Prachitgad
+Pratapgad
+Purandar fort
+Purnagad
+Raigad Fort
+Raireshwar
+Rajgad Fort
+Rajdher fort
+Ramshej fort
+Ramtek
+Rangana Fort
+Rasalgad
+Ratandurg fort
+Ratangad
+Ratnagiri
+Ravlya Fort
+Revdanda fort
+Riwa Fort
+Rohida fort
+Sagargad
+Sajjangad
+Sakharkherda Fort, (Buldhana)
+Sakshigad
+Salher
+Salota fort
+Samangad
+Sangram Durg
+Santoshgad
+Sarasgad
+Sarjekot fort
+Sewri Fort
+Shaniwar Wada
+Shirgaon Fort
+Shivgad
+Shivneri
+Shrivardhan Fort
+Siddhagad
+Sindhudurg Fort
+Saurabh Fort
+Sinhagad
+Sion Hillock Fort
+Sitabuldi Fort
+Solapur Fort (Solapur)
+Sondai fort
+Songir
+Songiri
+Sudhagad
+Sumargad
+Surgad
+Suvarnadurg
+Tailbaila fort
+Takmak fort
+Talagad
+Tandulwadi fort
+Tankai fort
+Tarapur fort
+Terekhol Fort
+Thalner
+Tikona
+Tipagad (Gadchiroli)
+Torna Fort
+Tringalwadi
+Trymbakgad
+Tung Fort
+Udgir Fort
+Underi
+Vaghera Fort
+Vairagad Fort
+Vairatgad Fort
+Vajragad
+Vandan Fort (Satara)
+Vardhangad Fort
+Varugad
+Vasai Fort/Bassein Fort
+Vasantgad
+Vasota Fort/Vyaghragad
+Vijaydurg Fort
+Vijaygad Fort
+Vikatgad
+Virathan Fort
+Visapur Fort
+Vishalgad/Khelna Fort
+Worli Fort
+Yashwantgad Fort
+
+ Ambolgad Fort Maharashtra ke Sahyadri aur Konkan kshetra ka ek mahatvapurn killa hai. Chhatrapati Shivaji Maharaj ke Hindavi Swarajya me in killon ka bahut bada yogdan tha. Ye kille sirf ladai ke liye nahi the, balki prashasan, khajana, ann bhandar, sainik chhavni aur aas-paas ke gaon ki suraksha ka kendra bhi the. Kille ki unchai, majboot tatbandi, darwaze, buruj, paani ke tanke aur mandir us samay ki yuddh kala aur vastukala ko dikhate hain. Mansoon me ye kille hare-bhare ho jate hain aur trekking ke liye prasiddh hain. Aaj ye kille Maharashtra ki shaan, Maratha itihas ki pehchan aur yuvaon ke liye prerna ka sthan hain. Har killa apne saath veerta, balidan aur Swarajya ki kahani liye hue hai, isliye inka sanrakshan aur jankari dono bahut zaroori hain. Yahan aane wale paryatak itihas ko paas se mehsoos karte hain aur Maharaj ke samay ki jeevan shaili, yuddh neeti aur durg vyavastha ko samajhte hain.</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Sindhudurg_fort.JPG?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail_unscaled" alt="Anjaneri Fort photo" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl&quot;&gt;🚩&lt;/div&gt;'" class="w-full h-64 object-cover"><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Anjaneri Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Sindhudurg Fort (Marathi pronunciation: [sin̪d̪ʱud̪uɾɡ]) is a historical sea fort located in the Arabian Sea near the Konkan region of Maharashtra in Western India. The fort, commissioned by Chhatrapati Shivaji, was constructed between 1664 and 1667. The fort lies off the shore of Malvan taluka of the Sindhudurg District in the Konkan region of Maharashtra, 450 kilometres (280 mi) south of Mumbai. It is a protected monument under the Archaeological Survey of India. Anjaneri Fort Maharashtra ke Sahyadri aur Konkan kshetra ka ek mahatvapurn killa hai. Chhatrapati Shivaji Maharaj ke Hindavi Swarajya me in killon ka bahut bada yogdan tha. Ye kille sirf ladai ke liye nahi the, balki prashasan, khajana, ann bhandar, sainik chhavni aur aas-paas ke gaon ki suraksha ka kendra bhi the. Kille ki unchai, majboot tatbandi, darwaze, buruj, paani ke tanke aur mandir us samay ki yuddh kala aur vastukala ko dikhate hain. Mansoon me ye kille hare-bhare ho jate hain aur trekking ke liye prasiddh hain. Aaj ye kille Maharashtra ki shaan, Maratha itihas ki pehchan aur yuvaon ke liye prerna ka sthan hain. Har killa apne saath veerta, balidan aur Swarajya ki kahani liye hue hai, isliye inka sanrakshan aur jankari dono bahut zaroori hain. Yahan aane wale paryatak itihas ko paas se mehsoos karte hain aur Maharaj ke samay ki jeevan shaili, yuddh neeti aur durg vyavastha ko samajhte hain.</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Gopalgad_Outer_Wall.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail_unscaled" alt="Anjanvel Fort photo" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl&quot;&gt;🚩&lt;/div&gt;'" class="w-full h-64 object-cover"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0px 12px 12px;"><img src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/960px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Anjanvel Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/British_Raj_Red_Ensign.svg/960px-British_Raj_Red_Ensign.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Anjanvel Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Codex_icon_map_color-base.svg/960px-Codex_icon_map_color-base.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Anjanvel Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Flag_of_the_British_East_India_Company_%281801%29.svg/960px-Flag_of_the_British_East_India_Company_%281801%29.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Anjanvel Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"></div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Anjanvel Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Gopalgad Fort  / Anjanvel Fort is a fort located 51&nbsp;km (32&nbsp;mi) from Chiplun, in Ratnagiri district, of Maharashtra. This fort is an important fort in Ratnagiri district. The Fort is located on a prominent and commanding point for guarding the trade route along the Vashishti River, which runs till Govalkot near Chiplun and the Dabhol port which was a busy route in medieval times. It is a fort located on a hill near the sea. Anjanvel Fort Maharashtra ke Sahyadri aur Konkan kshetra ka ek mahatvapurn killa hai. Chhatrapati Shivaji Maharaj ke Hindavi Swarajya me in killon ka bahut bada yogdan tha. Ye kille sirf ladai ke liye nahi the, balki prashasan, khajana, ann bhandar, sainik chhavni aur aas-paas ke gaon ki suraksha ka kendra bhi the. Kille ki unchai, majboot tatbandi, darwaze, buruj, paani ke tanke aur mandir us samay ki yuddh kala aur vastukala ko dikhate hain. Mansoon me ye kille hare-bhare ho jate hain aur trekking ke liye prasiddh hain. Aaj ye kille Maharashtra ki shaan, Maratha itihas ki pehchan aur yuvaon ke liye prerna ka sthan hain. Har killa apne saath veerta, balidan aur Swarajya ki kahani liye hue hai, isliye inka sanrakshan aur jankari dono bahut zaroori hain. Yahan aane wale paryatak itihas ko paas se mehsoos karte hain aur Maharaj ke samay ki jeevan shaili, yuddh neeti aur durg vyavastha ko samajhte hain.</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Ankai_Fort14.jpg/3840px-Ankai_Fort14.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="Ankai Fort photo" loading="lazy" onerror="this.outerHTML='&lt;div class=&quot;w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl&quot;&gt;🚩&lt;/div&gt;'" class="w-full h-64 object-cover"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0px 12px 12px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Ankai10.jpg/960px-Ankai10.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ankai Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Ankai13.jpg/960px-Ankai13.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ankai Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Ankai2.jpg/960px-Ankai2.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ankai Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ankai4.jpg/960px-Ankai4.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" loading="lazy" alt="Ankai Fort photo" style="width: 100%; height: 140px; object-fit: cover; border-radius: 10px;"></div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ankai Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Ankai Fort is a historic site found in the Satmala Range hills in western India. It is located in Yeola Taluka of Nashik district in the state of Maharashtra. The fort was built by Yadava of Devgiri. Geographically, it is near Manmad. The Ankai fort and Tankai fort are two different forts on adjacent hills. A common fortification is constructed to secure both. The Ankai fort is located on a hill with perpendicular scarps on all the sides, except for a narrow nose on the eastern side. Ankai Fort Maharashtra ke Sahyadri aur Konkan kshetra ka ek mahatvapurn killa hai. Chhatrapati Shivaji Maharaj ke Hindavi Swarajya me in killon ka bahut bada yogdan tha. Ye kille sirf ladai ke liye nahi the, balki prashasan, khajana, ann bhandar, sainik chhavni aur aas-paas ke gaon ki suraksha ka kendra bhi the. Kille ki unchai, majboot tatbandi, darwaze, buruj, paani ke tanke aur mandir us samay ki yuddh kala aur vastukala ko dikhate hain. Mansoon me ye kille hare-bhare ho jate hain aur trekking ke liye prasiddh hain. Aaj ye kille Maharashtra ki shaan, Maratha itihas ki pehchan aur yuvaon ke liye prerna ka sthan hain. Har killa apne saath veerta, balidan aur Swarajya ki kahani liye hue hai, isliye inka sanrakshan aur jankari dono bahut zaroori hain. Yahan aane wale paryatak itihas ko paas se mehsoos karte hain aur Maharaj ke samay ki jeevan shaili, yuddh neeti aur durg vyavastha ko samajhte hain.</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Antur Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Arnala fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Asava Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Asheri Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Avandha Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Avchitgad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bahadur Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Balapur Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Ballarpur Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bankot fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Belapur Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhagwantgad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhairavgad Moroshi</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhairavgad Shirpunje</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhairavgad Kothale</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhairavgad Mandave</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhamer</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bharatgad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhaskargad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhawangad Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhivgad Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhorgiri fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhudargad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhupatgad Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bhushangad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Birwadi fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bitangad</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Bombay Castle</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Castella de Aguada</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure><figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><div class="w-full h-64 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3" style=""><div class="text-sm font-semibold text-maroon">Chanda Fort</div><p class="fort-info text-xs text-ink/70 mt-1" style="">Info load ho rahi hai...</p></figcaption></figure></div>
         <button id="all-fort-more" class="mt-6 px-6 py-3 rounded-xl bg-sahyadri text-parchment font-semibold" style="">More Forts Dikhao ↓ (40 / 424)</button>
       </div>
       <!-- Stacked Forest Green Accordion Bars -->

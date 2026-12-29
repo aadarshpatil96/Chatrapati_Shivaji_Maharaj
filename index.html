@@ -662,6 +662,19 @@
           <figure class="rounded-2xl overflow-hidden bg-white border border-gold/35 shadow"><img src="https://travelmail.in/wp-content/uploads/2026/02/1772099380_Vijaydurg-Fort_03-1024x575.jpg" alt="Vijaydurg Fort original photo" loading="lazy" class="w-full h-52 object-cover"><figcaption class="p-3 text-sm font-semibold text-maroon">Vijaydurg Fort — Sea Fort</figcaption></figure>
         </div>
       </div>
+      <!-- Top forts 3D view (added) -->
+      <div class="mb-10" id="forts-3d">
+        <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-sahyadriDark mb-2">🏰 Top Forts — 3D View</h3>
+        <p class="text-sm text-ink/70 mb-4">Card ko drag / touch karke ghumao — 3D me dekho!</p>
+        <div id="fort3d-stage" style="perspective:1200px;overflow:hidden;padding:30px 0;">
+          <div id="fort3d-ring" style="position:relative;width:220px;height:280px;margin:0 auto;transform-style:preserve-3d;transition:transform .1s linear;cursor:grab;touch-action:pan-y;"></div>
+        </div>
+        <div class="flex justify-center gap-3 mt-2">
+          <button id="fort3d-prev" class="px-5 py-2.5 rounded-xl bg-sahyadri text-parchment font-semibold">◀ Peeche</button>
+          <button id="fort3d-next" class="px-5 py-2.5 rounded-xl bg-sahyadri text-parchment font-semibold">Aage ▶</button>
+        </div>
+        <p id="fort3d-name" class="text-center font-cinzel font-bold text-maroon mt-3"></p>
+      </div>
       <!-- All 300+ forts with photos (added) -->
       <div class="mb-10" id="all-forts">
         <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-sahyadriDark mb-2">🚩 All 300+ Forts &amp; Photos</h3>
@@ -1240,6 +1253,17 @@ const ALL_FORTS=["Ahmednagar Fort","Ajobagad Fort","Ajinkyatara","Akluj Fort","A
 function card(name){const f=document.createElement('figure');f.className='rounded-2xl overflow-hidden bg-white border border-gold/35 shadow';f.innerHTML='<div class="w-full h-36 bg-sahyadri/10 flex items-center justify-center text-4xl">🚩</div><figcaption class="p-3"><div class="text-sm font-semibold text-maroon">'+name+'</div><p class="fort-info text-xs text-ink/70 mt-1">Info load ho rahi hai...</p></figcaption>';const box=f.firstChild;const info=f.querySelector('.fort-info');const io=new IntersectionObserver(async e=>{if(!e[0].isIntersecting)return;io.disconnect();try{let r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name));let d=r.ok?await r.json():null;if(!d||!d.thumbnail){const s=await fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(name+' fort Maharashtra')+'&gsrlimit=1&prop=pageimages|extracts&exintro=1&explaintext=1&exsentences=2&pithumbsize=600&format=json&origin=*');if(s.ok){const sd=await s.json();const pg=Object.values((sd.query&&sd.query.pages)||{})[0];if(pg){d={thumbnail:pg.thumbnail,extract:pg.extract};}}}if(d){const src=(d.thumbnail&&d.thumbnail.source)||(d.originalimage&&d.originalimage.source);if(src){box.outerHTML='<img src="'+src+'" alt="'+name+' photo" loading="lazy" class="w-full h-36 object-cover">';}if(d.extract){info.textContent=d.extract.length>220?d.extract.slice(0,220)+'...':d.extract;}else{info.textContent='Maharashtra ka prasiddh killa.';}}}catch(_){info.textContent='Maharashtra ka prasiddh killa.';}},{rootMargin:'200px'});io.observe(f);return f;}
 function render(){const next=list.slice(shown,shown+40);next.forEach(n=>grid.appendChild(card(n)));shown+=next.length;more.style.display=shown>=list.length?'none':'';more.textContent='More Forts Dikhao ↓ ('+shown+' / '+list.length+')';}
 more.onclick=render;search.oninput=()=>{const q=search.value.toLowerCase();list=forts.filter(n=>n.toLowerCase().includes(q));shown=0;grid.innerHTML='';render();};render();})();
+
+</script>
+<script>
+(function(){const forts=[["Raigad Fort","https://upload.wikimedia.org/wikipedia/commons/6/6b/Raigadh.jpg"],["Pratapgad Fort","https://www.fabhotels.com/blog/wp-content/uploads/2019/03/Pratapgarh-Fort.jpg"],["Sinhagad Fort","https://www.tusktravel.com/blog/wp-content/uploads/2020/04/Sinhagad-Fort-Pune.jpg"],["Sindhudurg Fort","https://www.tusktravel.com/blog/wp-content/uploads/2024/03/Sindhudurg-Fort-Maharashtra-1024x665.jpeg"],["Rajgad Fort","https://www.tusktravel.com/blog/wp-content/uploads/2023/06/Rajgad-Fort-Pune-Maharashtra-1024x576.jpg"],["Shivneri Fort","https://maharashtratourism.gov.in/wp-content/uploads/2024/11/Shivneri-Fort-2.jpg"],["Torna Fort","https://durgbhumi.com/images/attraction/03.png"],["Panhala Fort","https://www.hotelchaitali.com/images/panhala-fort.jpg"],["Vijaydurg Fort","https://travelmail.in/wp-content/uploads/2026/02/1772099380_Vijaydurg-Fort_03-1024x575.jpg"]];
+const ring=document.getElementById('fort3d-ring');const label=document.getElementById('fort3d-name');const n=forts.length;const step=360/n;let angle=0;
+forts.forEach((f,i)=>{const c=document.createElement('div');c.style.cssText='position:absolute;inset:0;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);backface-visibility:hidden;background:#fff;transform:rotateY('+(i*step)+'deg) translateZ(340px);';c.innerHTML='<img src="'+f[1]+'" alt="'+f[0]+'" style="width:100%;height:220px;object-fit:cover"><div style="padding:12px;text-align:center;font-weight:700;color:#7a1f2b">'+f[0]+'</div>';ring.appendChild(c);});
+function show(){ring.style.transform='rotateY('+angle+'deg)';const idx=((Math.round(-angle/step)%n)+n)%n;label.textContent=forts[idx][0];}
+document.getElementById('fort3d-next').onclick=()=>{angle-=step;show();};
+document.getElementById('fort3d-prev').onclick=()=>{angle+=step;show();};
+let drag=null;ring.addEventListener('pointerdown',e=>{drag=e.clientX;});window.addEventListener('pointermove',e=>{if(drag===null)return;angle+=(e.clientX-drag)*0.4;drag=e.clientX;show();});window.addEventListener('pointerup',()=>{drag=null;angle=Math.round(angle/step)*step;show();});
+setInterval(()=>{if(drag===null){angle-=step;show();}},4000);show();})();
 
 </script>
 </body>

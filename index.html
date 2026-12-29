@@ -1360,5 +1360,12 @@ alert(r.ok?'✅ Message bhej diya! Muse check karke correct karega.':'❌ Nahi g
 document.body.appendChild(btn);})();
 
 </script>
+<script>
+(function(){const box=document.createElement('div');box.style.cssText='position:fixed;left:14px;bottom:14px;z-index:290;background:#14532d;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)';
+box.textContent='📊 Visitors: ...';document.body.appendChild(box);
+fetch('https://api.counterapi.dev/v1/aadarshpatil96-shivaji/visits/up').then(r=>r.json()).then(d=>{box.textContent='📊 Visitors: '+(d.count||d.value||'—');}).catch(()=>{box.textContent='📊 Analytics on hai';});
+})();
+
+</script>
 </body>
 </html>

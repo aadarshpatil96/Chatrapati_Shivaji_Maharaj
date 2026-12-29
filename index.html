@@ -1727,5 +1727,62 @@ if(location.hash&&location.hash.slice(1) in pageMap)showPage(location.hash.slice
 })();
 </script>
 
+<!-- FORT TAP FIX: mobile tap = Rajmudra animation -> usi fort ki info + 4-5 verified photos -->
+<style>
+#all-fort-grid figure,#forts figure,#fort3d-ring>div,#fort-accordion-container .accordion-item img{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(201,162,39,.35)}
+#all-fort-grid figure img,#forts figure img{pointer-events:none}
+</style>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const modal=$('#fort-modal');if(!modal)return;
+let lastOpen=0,lastName='';
+async function summary(q){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q));if(r.ok){const d=await r.json();if(d.title&&d.title.toLowerCase().includes(q.split(' ')[0].toLowerCase())){const src=(d.originalimage&&d.originalimage.source)||(d.thumbnail&&d.thumbnail.source);return{title:d.title,src:(src&&!/logo|flag|icon|map|diagram|seal|coat|emblem|\.svg/i.test(src))?src:'',extract:d.extract||''};}}
+const sr=await fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=5&format=json&origin=*&gsrsearch='+encodeURIComponent(q+' Maharashtra'));if(!sr.ok)return null;const sj=await sr.json();const pages=Object.values((sj.query&&sj.query.pages)||{});const hit=pages.find(pg=>pg.title&&pg.title.toLowerCase().includes(q.split(' ')[0].toLowerCase())&&!/^list of/i.test(pg.title));if(!hit)return null;return summary(hit.title);}catch(_){return null;}}
+async function fullInfo(title){try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&origin=*&titles='+encodeURIComponent(title));const j=await r.json();const pg=Object.values((j.query&&j.query.pages)||{})[0];if(!pg||!pg.extract)return'';return pg.extract.split('\n').filter(x=>x.trim().length>60&&!/^==/.test(x.trim())).slice(0,6).join('\n\n');}catch(_){return'';}}
+async function galleryFor(title,name,first){let out=first?[first]:[];try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=images&titles='+encodeURIComponent(title)+'&imlimit=50');const j=await r.json();const pg=Object.values((j.query&&j.query.pages)||{})[0];const token=name.split(' ')[0].toLowerCase();let files=((pg&&pg.images)||[]).map(i=>i.title.replace(/^File:/,'')).filter(t=>/\.jpe?g$/i.test(t)&&!/logo|flag|icon|map|diagram|seal|coat|emblem|location|plan/i.test(t));files.sort((a,b)=>(b.toLowerCase().includes(token)?1:0)-(a.toLowerCase().includes(token)?1:0));files.forEach(t=>{const u='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(t)+'?width=900';if(out.length<5&&!out.includes(u))out.push(u);});}catch(_){}return out.slice(0,5);}
+async function openFort(name){
+  const now=Date.now();if(name===lastName&&now-lastOpen<900)return;lastName=name;lastOpen=now;
+  modal.classList.add('open');modal.scrollTop=0;document.body.style.overflow='hidden';
+  $('#raj-anim').style.display='block';$('#fort-box').style.display='none';
+  const seal=$('#raj-seal');seal.style.animation='none';void seal.offsetWidth;seal.style.animation='';
+  const work=(async()=>{let d=await summary(name)||await summary(name.replace(/ Fort$/i,'')+' Fort');if(!d)return null;const info=await fullInfo(d.title);const gal=await galleryFor(d.title,name,d.src);return{d:d,info:info||d.extract,gal:gal};})();
+  const res=await Promise.all([work,new Promise(r=>setTimeout(r,1400))]).then(x=>x[0]);
+  $('#raj-anim').style.display='none';const box=$('#fort-box');box.style.display='block';
+  $('#fm-name').textContent='🏰 '+name;
+  const hero=$('#fm-img');hero.removeAttribute('src');hero.style.display='none';
+  const gal=res?res.gal:[];
+  $('#fm-gallery').innerHTML=gal.map(g=>'<img src="'+g+'" loading="lazy" alt="'+name+' original photo" onerror="this.remove()">').join('');
+  let txt=res&&res.info?res.info:(name+' — is fort ki verified information abhi nahi mili, isliye galat info ya nakli photo nahi dikhayi gayi.');
+  if(gal.length&&gal.length<4)txt+='\n\nIs fort ki verified original photos abhi '+gal.length+' hi mili hain; aur photos verify karke jodi jayengi.';
+  $('#fm-info').style.whiteSpace='pre-line';$('#fm-info').textContent=txt;
+}
+function fortNameFrom(el){
+  const fig=el.closest('#all-fort-grid figure, #forts figure');
+  if(fig){const n=fig.querySelector('figcaption div,h3,h4,strong,figcaption');if(n)return clean(n.textContent);}
+  const ring=el.closest('#fort3d-ring > div');if(ring)return clean(ring.textContent);
+  const acc=el.closest('#fort-accordion-container .accordion-item');if(acc){const b=acc.querySelector('button');if(b)return clean(b.textContent);}
+  const img=el.closest('img[data-fort]');if(img)return clean(img.dataset.fort);
+  return'';
+}
+function clean(t){return (t||'').trim().split('\n')[0].replace(/^[^\w]+/,'').replace(/\s+(1674|1659|1670|1664|1630|Capital|Battle|Sea Fort|Birthplace|First Fort|Hill Fort|Maharashtra Fort).*$/,'').slice(0,60).trim();}
+let down=null;
+document.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:Date.now()};},true);
+document.addEventListener('pointerup',e=>{
+  if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);const dt=Date.now()-down.t;down=null;
+  if(moved>14||dt>700)return;
+  const hit=e.target.closest('#all-fort-grid figure, #forts figure, #fort3d-ring > div, #fort-accordion-container .accordion-item img, #forts img[data-fort]');
+  if(!hit)return;const name=fortNameFrom(e.target);if(name){e.preventDefault();e.stopPropagation();openFort(name);}
+},true);
+document.addEventListener('click',e=>{
+  const hit=e.target.closest('#all-fort-grid figure, #forts figure, #fort3d-ring > div, #fort-accordion-container .accordion-item img, #forts img[data-fort]');
+  if(!hit)return;const name=fortNameFrom(e.target);if(name){e.preventDefault();e.stopPropagation();openFort(name);}
+},true);
+const closeBtn=modal.querySelector('button');if(closeBtn)closeBtn.addEventListener('click',()=>{document.body.style.overflow='';});
+modal.addEventListener('click',e=>{if(e.target===modal)document.body.style.overflow='';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.style.overflow='';});
+})();
+</script>
+
 </body>
 </html>

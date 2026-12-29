@@ -1364,5 +1364,25 @@ document.head.appendChild(s);},{rootMargin:'400px'});io.observe(wrap);}
 })();
 </script>
 
+<style>
+/* Awwwards-style full UI overhaul */
+:root{--maroon:#2a060a;--gold:#C9A227;--cream:#fff8e7}
+body{background:linear-gradient(180deg,#fff8e7,#fdf0d5)!important;font-family:'Inter',system-ui,sans-serif!important}
+h1,h2,h3{letter-spacing:.02em}
+button,.btn,a[class*="rounded"]{border-radius:999px!important;transition:transform .25s,box-shadow .25s!important}
+button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 28px rgba(42,6,10,.35)}
+button:active{transform:scale(.96)}
+input[type="search"],input[type="text"]{border-radius:999px!important;border:2px solid var(--gold)!important;padding:14px 22px!important;font-size:16px!important;box-shadow:0 8px 24px rgba(42,6,10,.15)!important;background:#fff!important}
+input:focus{outline:none;box-shadow:0 0 0 4px rgba(201,162,39,.35),0 12px 30px rgba(42,6,10,.2)!important}
+figure,details,.card{border-radius:24px!important;overflow:hidden;box-shadow:0 14px 36px rgba(42,6,10,.18)!important;transition:transform .35s!important}
+figure:hover,details:hover{transform:translateY(-4px)}
+figure img{transition:transform .6s!important}
+figure:hover img{transform:scale(1.06)}
+header{backdrop-filter:blur(16px)!important;background:rgba(42,6,10,.88)!important;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+section{scroll-margin-top:110px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:linear-gradient(#ff9933,#C9A227,#138808);border-radius:99px}
+::selection{background:#C9A227;color:#2a060a}
+</style>
+
 </body>
 </html>

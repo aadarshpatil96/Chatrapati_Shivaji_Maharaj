@@ -179,6 +179,44 @@
     </button>
   </div>
 
+<div id="yt-header" style="position:sticky;top:0;z-index:90;background:#fff8ec;border-bottom:2px solid #C9A227;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+ <strong style="color:#7a1f2b">🚩 Swarajya</strong>
+ <input id="site-search" placeholder="Search forts, battles, Maharaj..." style="flex:1;min-width:180px;padding:10px 16px;border-radius:999px;border:1px solid #C9A227">
+ <nav style="display:flex;gap:8px;flex-wrap:wrap">
+  <a href="#forts">Forts</a><a href="#timeline">Timeline</a><a href="#battles">Battles</a><a href="#rajmudra">Rajmudra</a><a href="#quiz">Quiz</a>
+ </nav>
+ <button id="admin-btn" style="background:#7a1f2b;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700">Admin Login</button>
+</div>
+<div id="admin-modal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px">
+ <div style="background:#fff;border-radius:20px;padding:24px;max-width:520px;width:100%">
+  <h3 style="margin:0 0 8px;color:#7a1f2b">Admin Login</h3>
+  <p style="font-size:14px">Email: <b>shindeaadarsh759@gmail.com</b><br>Password me apna <b>GitHub token</b> dalo — usi se website change save hoga. OTP static website par nahi hota.</p>
+  <input id="admin-pass" type="password" placeholder="GitHub token / password" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;box-sizing:border-box">
+  <textarea id="admin-note" placeholder="Website par announcement likho..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:10px;box-sizing:border-box"></textarea>
+  <div style="display:flex;gap:10px;margin-top:12px">
+   <button id="admin-save" style="flex:1;background:#14532d;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:700">Login + Save Change</button>
+   <button id="admin-close" style="padding:12px 18px;border-radius:12px">Band Karo</button>
+  </div>
+  <p id="admin-msg" style="font-size:14px"></p>
+ </div>
+</div>
+<div id="admin-announce" style="background:#7a1f2b;color:#ffe9a8;text-align:center;padding:8px;font-weight:700"></div>
+<script>
+(function(){
+const ann=localStorage.getItem('admin-announce')||'';document.getElementById('admin-announce').textContent=ann;
+document.getElementById('site-search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('section, .accordion-item, figure').forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});});
+const modal=document.getElementById('admin-modal');
+document.getElementById('admin-btn').onclick=()=>modal.style.display='flex';
+document.getElementById('admin-close').onclick=()=>modal.style.display='none';
+document.getElementById('admin-save').onclick=async()=>{const token=document.getElementById('admin-pass').value.trim();const note=document.getElementById('admin-note').value.trim();const msg=document.getElementById('admin-msg');
+if(!token){msg.textContent='Password/token dalo.';return;}
+try{const r=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/contents/index.html',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw new Error('login fail');const d=await r.json();let html=decodeURIComponent(escape(atob(d.content.replace(/\n/g,''))));
+html=html.replace(/<div id="admin-announce"[^>]*>.*?<\/div>/,'<div id="admin-announce" style="background:#7a1f2b;color:#ffe9a8;text-align:center;padding:8px;font-weight:700">'+note.replace(/</g,'&lt;')+'</div>');
+const put=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/contents/index.html',{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({message:'Admin update announcement',content:btoa(unescape(encodeURIComponent(html))),sha:d.sha})});
+if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',note);document.getElementById('admin-announce').textContent=note;msg.textContent='✅ Login ho gaya, change save ho gaya! 1-2 minute me live.';}catch(e){msg.textContent='❌ Login/save nahi hua. Sahi GitHub token dalo.';}};
+})();
+</script>
+
   <!-- ==================== 2. TOP ANNOUNCEMENT MARQUEE BAR (#3A090E) ==================== -->
   <div class="bg-basalt text-goldLight text-xs py-2 overflow-hidden border-b border-gold/30">
     <div class="animate-marquee font-cinzel tracking-wider items-center gap-8" id="marquee-track">

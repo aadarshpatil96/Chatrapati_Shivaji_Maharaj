@@ -179,45 +179,6 @@
     </button>
   </div>
 
-<div id="yt-header" style="position:sticky;top:0;z-index:90;background:#fff8ec;border-bottom:2px solid #C9A227;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
- <strong style="color:#7a1f2b">🚩 Swarajya</strong>
- <input id="site-search" placeholder="Search forts, battles, Maharaj..." style="flex:1;min-width:180px;padding:10px 16px;border-radius:999px;border:1px solid #C9A227">
- <nav style="display:flex;gap:8px;flex-wrap:wrap">
-  <a href="#forts">Forts</a><a href="#timeline">Timeline</a><a href="#battles">Battles</a><a href="#rajmudra">Rajmudra</a><a href="#quiz">Quiz</a>
- </nav>
- <button id="admin-btn" style="position:fixed;right:14px;bottom:70px;z-index:295;background:#7a1f2b;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.3)">🔐 Admin Login</button>
-</div>
-<div id="admin-modal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px">
- <div style="background:#fff;border-radius:20px;padding:24px;max-width:520px;width:100%">
-  <h3 style="margin:0 0 8px;color:#7a1f2b">Admin Login</h3>
-  <p style="font-size:14px">Email: <b>shindeaadarsh759@gmail.com</b><br>1) Password me GitHub token dalo 2) Neeche <b>Edit Karo</b> button dabao 3) Photo/information dabake change karo 4) Save Website dabao</p>
-  <input id="admin-pass" type="password" placeholder="GitHub token / password" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;box-sizing:border-box">
-  <button id="admin-load" style="width:100%;padding:12px;border-radius:12px;background:#C9A227;border:0;font-weight:700;margin-top:10px">✏️ Edit Karo — Photo / Information Dabake Change Karo</button><textarea id="admin-full" placeholder="Puri website ka code yahan aayega, kuch bhi change karo..." style="width:100%;height:180px;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:10px;box-sizing:border-box"></textarea><textarea id="admin-note" placeholder="Website par announcement likho..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:10px;box-sizing:border-box"></textarea>
-  <div style="display:flex;gap:10px;margin-top:12px">
-   <button id="admin-save" style="flex:1;background:#14532d;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:700">Login + Save Change</button>
-   <button id="admin-close" style="padding:12px 18px;border-radius:12px">Band Karo</button>
-  </div>
-  <p id="admin-msg" style="font-size:14px"></p>
- </div>
-</div>
-<div id="admin-announce" style="background:#7a1f2b;color:#ffe9a8;text-align:center;padding:8px;font-weight:700"></div>
-<script>
-(function(){
-const ann=localStorage.getItem('admin-announce')||'';document.getElementById('admin-announce').textContent=ann;
-document.getElementById('site-search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('section, .accordion-item, figure').forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});});
-const modal=document.getElementById('admin-modal');
-document.getElementById('admin-btn').onclick=()=>modal.style.display='flex';
-document.getElementById('admin-close').onclick=()=>modal.style.display='none';
-let adminSha=null;
-document.getElementById('admin-load').onclick=async()=>{const token=document.getElementById('admin-pass').value.trim();const msg=document.getElementById('admin-msg');try{const r=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/contents/index.html',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw 0;const d=await r.json();adminSha=d.sha;document.getElementById('admin-full').value=decodeURIComponent(escape(atob(d.content.replace(/\n/g,''))));msg.textContent='✅ Login ho gaya! Ab kuch bhi change karke Save dabao.';}catch(e){msg.textContent='❌ Login nahi hua, sahi token dalo.';}};
-document.getElementById('admin-save').onclick=async()=>{const token=document.getElementById('admin-pass').value.trim();const note=document.getElementById('admin-note').value.trim();const msg=document.getElementById('admin-msg');
-if(!token){msg.textContent='Password/token dalo.';return;}
-try{const r=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/contents/index.html',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw new Error('login fail');const d=await r.json();let html=document.getElementById('admin-full').value.trim()||decodeURIComponent(escape(atob(d.content.replace(/\n/g,''))));
-html=html.replace(/<div id="admin-announce"[^>]*>.*?<\/div>/,'<div id="admin-announce" style="background:#7a1f2b;color:#ffe9a8;text-align:center;padding:8px;font-weight:700">'+note.replace(/</g,'&lt;')+'</div>');
-const put=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/contents/index.html',{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({message:'Admin update announcement',content:btoa(unescape(encodeURIComponent(html))),sha:d.sha})});
-if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',note);document.getElementById('admin-announce').textContent=note;msg.textContent='✅ Login ho gaya, change save ho gaya! 1-2 minute me live.';}catch(e){msg.textContent='❌ Login/save nahi hua. Sahi GitHub token dalo.';}};
-})();
-</script>
 
   <!-- ==================== 2. TOP ANNOUNCEMENT MARQUEE BAR (#3A090E) ==================== -->
   <div class="bg-basalt text-goldLight text-xs py-2 overflow-hidden border-b border-gold/30">
@@ -1325,46 +1286,6 @@ new MutationObserver(()=>swap()).observe(document.body,{childList:true,subtree:t
 <script>
 (function(){async function load(){document.querySelectorAll('img[data-fort]:not([data-done])').forEach(async img=>{img.dataset.done=1;const name=img.dataset.fort;try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name));if(r.ok){const d=await r.json();const src=(d.originalimage&&d.originalimage.source)||(d.thumbnail&&d.thumbnail.source);if(src)img.src=src;}}catch(_){}});}
 new MutationObserver(load).observe(document.body,{childList:true,subtree:true});load();})();
-
-</script>
-<script>
-(function(){
-const bar=document.createElement('div');bar.id='visual-bar';bar.style.cssText='display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:300;background:#14532d;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.35);gap:10px;align-items:center';
-bar.innerHTML='✏️ Edit Mode: photo/text dabao, change karo <button id="visual-save" style="background:#C9A227;border:0;padding:8px 16px;border-radius:999px;font-weight:800">Save Website</button>';
-document.body.appendChild(bar);
-let token='';
-const loadBtn=document.getElementById('admin-load');
-if(loadBtn)loadBtn.addEventListener('click',()=>{token=document.getElementById('admin-pass').value.trim();if(token){bar.style.display='flex';document.getElementById('admin-modal').style.display='none';if(window.__showImprovement)window.__showImprovement();if(window.__showVisitors)window.__showVisitors();enable();}});
-function enable(){
- document.querySelectorAll('img').forEach(img=>{img.style.outline='3px dashed #C9A227';img.onclick=e=>{e.preventDefault();const u=prompt('Nayi photo ka link dalo (ya khali chhodo):',img.src);if(u)img.src=u;};});
- document.querySelectorAll('h1,h2,h3,p,span,figcaption,button,a').forEach(el=>{if(el.closest('#visual-bar,#admin-modal'))return;el.contentEditable='true';el.style.outline='1px dashed rgba(201,162,39,.6)';});
-}
-document.getElementById('visual-save').onclick=async()=>{
- document.querySelectorAll('[contenteditable]').forEach(el=>{el.removeAttribute('contenteditable');el.style.outline='';});
- document.querySelectorAll('img').forEach(img=>img.style.outline='');
- bar.style.display='none';
- const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
- try{const r=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/contents/index.html',{headers:{Authorization:'Bearer '+token}});const d=await r.json();
- const put=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/contents/index.html',{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({message:'Admin visual edit',content:btoa(unescape(encodeURIComponent(html))),sha:d.sha})});
- alert(put.ok?'✅ Save ho gaya! 1-2 minute me live.':'❌ Save nahi hua, token check karo.');}catch(e){alert('❌ Save nahi hua.');}
- bar.style.display='flex';enable();
-};
-})();
-
-</script>
-<script>
-(function(){const btn=document.createElement('button');btn.textContent='📩 Improvement Message Bhejo (Admin)';btn.style.display='none';window.__showImprovement=()=>btn.style.display='block';btn.style.cssText='position:fixed;right:14px;bottom:14px;z-index:290;background:#7a1f2b;color:#fff;border:0;padding:12px 16px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)';
-btn.onclick=async()=>{const token=prompt('Admin password (GitHub token) dalo:');if(!token)return;const msg=prompt('Kya improve karna hai? Message likho, Muse correct karega:');if(!msg)return;
-try{const r=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/issues',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({title:'Admin improvement: '+msg.slice(0,60),body:msg+'\n\nAdmin ne bheja hai. Muse, please correct karo.'})});
-alert(r.ok?'✅ Message bhej diya! Muse check karke correct karega.':'❌ Nahi gaya, token check karo.');}catch(e){alert('❌ Nahi gaya.');}};
-document.body.appendChild(btn);})();
-
-</script>
-<script>
-(function(){const box=document.createElement('div');box.style.cssText='position:fixed;left:14px;bottom:14px;z-index:290;background:#14532d;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)';
-box.textContent='📊 Visitors: ...';box.style.display='none';window.__showVisitors=()=>box.style.display='block';document.body.appendChild(box);
-fetch('https://api.counterapi.dev/v1/aadarshpatil96-shivaji/visits/up').then(r=>r.json()).then(d=>{box.textContent='📊 Visitors: '+(d.count||d.value||'—');}).catch(()=>{box.textContent='📊 Analytics on hai';});
-})();
 
 </script>
 </body>

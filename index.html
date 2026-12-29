@@ -1459,41 +1459,7 @@ if(location.hash)show(location.hash.slice(1));
 <div id="fm-gallery" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0"></div>
 <p id="fm-info" style="line-height:1.9;font-size:16px"></p>
 </div></div></div>
-<script>
-(function(){
-const modal=document.getElementById('fort-modal');
-async function openFort(name,imgSrc){
-  modal.classList.add('open');modal.scrollTop=0;
-  document.getElementById('raj-anim').style.display='block';
-  document.getElementById('fort-box').style.display='none';
-  const seal=document.getElementById('raj-seal');seal.style.animation='none';void seal.offsetWidth;seal.style.animation='';
-  let info='',gallery=[];
-  try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&origin=*&titles='+encodeURIComponent(name));
-    if(r.ok){const d=await r.json();const pg=Object.values((d.query&&d.query.pages)||{})[0];
-    if(pg&&pg.extract&&pg.title.toLowerCase().includes(name.split(' ')[0].toLowerCase()))info=pg.extract.split('\n').filter(x=>x.trim().length>40).slice(0,4).join(' ');}}catch(_){}
-  try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=images&titles='+encodeURIComponent(name.replace(/ Fort$/,'')+' Fort')+'&imlimit=30');
-    const d=await r.json();const pages=Object.values(d.query.pages);const imgs=(pages[0].images||[]).map(i=>i.title).filter(t=>/\.jpe?g$/i.test(t)&&!/logo|flag|icon|map|diagram|seal|coat/i.test(t)).slice(0,5);
-    gallery=imgs.map(t=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(t.replace('File:',''))+'?width=800');}catch(_){}
-  setTimeout(()=>{
-    document.getElementById('raj-anim').style.display='none';
-    const box=document.getElementById('fort-box');box.style.display='block';
-    document.getElementById('fm-name').textContent='🏰 '+name;
-    document.getElementById('fm-img').src=gallery[0]||imgSrc||'';
-    document.getElementById('fm-gallery').innerHTML=gallery.map(g=>`<img src="${g}" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:16px">`).join('');
-    document.getElementById('fm-info').textContent=info||(name+' — Maharashtra ke Sahyadri pahadon me sthit prasiddh killa, Chhatrapati Shivaji Maharaj ke Hindavi Swarajya ka mahatvapurna hissa. Is kile ka itihas Maratha samrajya ki shaurya gatha se juda hai.');
-  },1700);
-}
-document.addEventListener('click',e=>{
-  const fig=e.target.closest('#forts figure, #all-fort-grid figure, #all-fort-grid > div');
-  if(!fig)return;
-  const nameEl=fig.querySelector('h3,h4,figcaption,strong');
-  const img=fig.querySelector('img');
-  let name=nameEl?nameEl.textContent.trim().split('\n')[0]:'';
-  name=name.replace(/^[^\w]+/,'').slice(0,60);
-  if(name)openFort(name,img?img.src:'');
-});
-})();
-</script>
+<!-- purana fort popup handler hataya: ek hi tap handler neeche hai -->
 
 <!-- FINAL AWARD LAYER 2026-12-29 -->
 <style>
@@ -1689,98 +1655,132 @@ new MutationObserver(cleanTiles).observe(document.getElementById('all-fort-grid'
 // 3D ring: unverified hotlink -> title-match Wikipedia photo, na mile to image hatao
 async function wikiSummary(q){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q));if(!r.ok)return null;const d=await r.json();const first=q.split(' ')[0].toLowerCase();if(!d.title||!d.title.toLowerCase().includes(first))return null;const src=(d.originalimage&&d.originalimage.source)||(d.thumbnail&&d.thumbnail.source);if(!src||/logo|flag|icon|map|diagram|seal|coat|emblem|\.svg/i.test(src))return null;return{title:d.title,src:src,extract:d.extract||''};}catch(_){return null;}}
 $$('#fort3d-ring img').forEach(async img=>{const name=img.alt||'';const d=await wikiSummary(name.includes('Fort')?name:name+' Fort');if(d)img.src=d.src;else img.remove();});
-// Fort click: Rajmudra animation -> sirf verified title-match photos (4-5 tak) + info
-const modal=$('#fort-modal');
-async function openFort(name){
-  if(!modal)return;modal.classList.add('open');modal.scrollTop=0;
-  $('#raj-anim').style.display='block';$('#fort-box').style.display='none';
-  const seal=$('#raj-seal');seal.style.animation='none';void seal.offsetWidth;seal.style.animation='';
-  let d=await wikiSummary(name)||await wikiSummary(name.replace(/ Fort$/i,'')+' Fort');
-  let gallery=[];
-  if(d){gallery=[d.src];
-    try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=images&titles='+encodeURIComponent(d.title)+'&imlimit=40');
-      const j=await r.json();const pg=Object.values((j.query&&j.query.pages)||{})[0];
-      const token=name.split(' ')[0].toLowerCase();
-      const files=((pg&&pg.images)||[]).map(i=>i.title.replace(/^File:/,'')).filter(t=>/\.jpe?g$/i.test(t)&&t.toLowerCase().includes(token)&&!/logo|flag|icon|map|diagram|seal|coat|emblem/i.test(t));
-      files.forEach(t=>{const u='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(t)+'?width=900';if(!gallery.includes(u))gallery.push(u);});
-    }catch(_){}
-    gallery=gallery.slice(0,5);
-  }
-  setTimeout(()=>{
-    $('#raj-anim').style.display='none';const box=$('#fort-box');box.style.display='block';
-    $('#fm-name').textContent='🏰 '+name;
-    const hero=$('#fm-img');hero.removeAttribute('src');hero.style.display='none';
-    $('#fm-gallery').innerHTML=gallery.map(g=>'<img src="'+g+'" loading="lazy" alt="'+name+' original photo" onerror="this.remove()">').join('');
-    $('#fm-info').textContent=d&&d.extract?d.extract:(name+' — is fort ki original photo abhi verify nahi hui, isliye nakli ya galat photo nahi dikhayi gayi. Verified photo aur puri jankari agle phase me jodi jayegi.');
-  },1400);
-}
-document.addEventListener('click',e=>{
-  const fig=e.target.closest('#all-fort-grid figure, #forts figure');if(!fig)return;
-  const nameEl=fig.querySelector('figcaption div,h3,h4,strong,figcaption');
-  let name=nameEl?nameEl.textContent.trim().split('\n')[0]:'';
-  name=name.replace(/^[^\w]+/,'').replace(/\s+(1674|1659|1670|1664|1630).*$/,'').slice(0,60).trim();
-  if(name){e.preventDefault();e.stopPropagation();openFort(name);}
-},true);
+// Fort tap: ek hi handler file ke end me hai (purana takrane wala handler hataya)
 if(modal)modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal)modal.classList.remove('open');});
 if(location.hash&&location.hash.slice(1) in pageMap)showPage(location.hash.slice(1));
 })();
 </script>
 
-<!-- FORT TAP FIX: mobile tap = Rajmudra animation -> usi fort ki info + 4-5 verified photos -->
+<!-- FORT TAP FIX v2: EK hi handler. Tap -> turant Rajmudra animation -> exact-title fort info + fast thumb photos. Koi purana popup nahi. -->
 <style>
+#fort-modal{z-index:9999!important}
 #all-fort-grid figure,#forts figure,#fort3d-ring>div,#fort-accordion-container .accordion-item img{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(201,162,39,.35)}
 #all-fort-grid figure img,#forts figure img{pointer-events:none}
+#raj-anim{display:none}
+#fm-gallery img{width:100%;height:200px;object-fit:cover;border-radius:16px;background:#f3e5c3}
+@media(max-width:640px){#fm-gallery{grid-template-columns:1fr!important}#fm-gallery img{height:230px}}
 </style>
 <script>
 (function(){
-const $=s=>document.querySelector(s);
-const modal=$('#fort-modal');if(!modal)return;
-let lastOpen=0,lastName='';
-async function summary(q){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q));if(r.ok){const d=await r.json();if(d.title&&d.title.toLowerCase().includes(q.split(' ')[0].toLowerCase())){const src=(d.originalimage&&d.originalimage.source)||(d.thumbnail&&d.thumbnail.source);return{title:d.title,src:(src&&!/logo|flag|icon|map|diagram|seal|coat|emblem|\.svg/i.test(src))?src:'',extract:d.extract||''};}}
-const sr=await fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=5&format=json&origin=*&gsrsearch='+encodeURIComponent(q+' Maharashtra'));if(!sr.ok)return null;const sj=await sr.json();const pages=Object.values((sj.query&&sj.query.pages)||{});const hit=pages.find(pg=>pg.title&&pg.title.toLowerCase().includes(q.split(' ')[0].toLowerCase())&&!/^list of/i.test(pg.title));if(!hit)return null;return summary(hit.title);}catch(_){return null;}}
-async function fullInfo(title){try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&origin=*&titles='+encodeURIComponent(title));const j=await r.json();const pg=Object.values((j.query&&j.query.pages)||{})[0];if(!pg||!pg.extract)return'';return pg.extract.split('\n').filter(x=>x.trim().length>60&&!/^==/.test(x.trim())).slice(0,6).join('\n\n');}catch(_){return'';}}
-async function galleryFor(title,name,first){let out=first?[first]:[];try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=images&titles='+encodeURIComponent(title)+'&imlimit=50');const j=await r.json();const pg=Object.values((j.query&&j.query.pages)||{})[0];const token=name.split(' ')[0].toLowerCase();let files=((pg&&pg.images)||[]).map(i=>i.title.replace(/^File:/,'')).filter(t=>/\.jpe?g$/i.test(t)&&!/logo|flag|icon|map|diagram|seal|coat|emblem|location|plan/i.test(t));files.sort((a,b)=>(b.toLowerCase().includes(token)?1:0)-(a.toLowerCase().includes(token)?1:0));files.forEach(t=>{const u='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(t)+'?width=900';if(out.length<5&&!out.includes(u))out.push(u);});}catch(_){}return out.slice(0,5);}
-async function openFort(name){
-  const now=Date.now();if(name===lastName&&now-lastOpen<900)return;lastName=name;lastOpen=now;
-  modal.classList.add('open');modal.scrollTop=0;document.body.style.overflow='hidden';
-  $('#raj-anim').style.display='block';$('#fort-box').style.display='none';
-  const seal=$('#raj-seal');seal.style.animation='none';void seal.offsetWidth;seal.style.animation='';
-  const work=(async()=>{let d=await summary(name)||await summary(name.replace(/ Fort$/i,'')+' Fort');if(!d)return null;const info=await fullInfo(d.title);const gal=await galleryFor(d.title,name,d.src);return{d:d,info:info||d.extract,gal:gal};})();
-  const res=await Promise.all([work,new Promise(r=>setTimeout(r,1400))]).then(x=>x[0]);
-  $('#raj-anim').style.display='none';const box=$('#fort-box');box.style.display='block';
-  $('#fm-name').textContent='🏰 '+name;
-  const hero=$('#fm-img');hero.removeAttribute('src');hero.style.display='none';
-  const gal=res?res.gal:[];
-  $('#fm-gallery').innerHTML=gal.map(g=>'<img src="'+g+'" loading="lazy" alt="'+name+' original photo" onerror="this.remove()">').join('');
-  let txt=res&&res.info?res.info:(name+' — is fort ki verified information abhi nahi mili, isliye galat info ya nakli photo nahi dikhayi gayi.');
-  if(gal.length&&gal.length<4)txt+='\n\nIs fort ki verified original photos abhi '+gal.length+' hi mili hain; aur photos verify karke jodi jayengi.';
-  $('#fm-info').style.whiteSpace='pre-line';$('#fm-info').textContent=txt;
+const $=id=>document.getElementById(id);
+const modal=$('fort-modal');if(!modal)return;
+let lastTap={name:'',t:0},seq=0;
+const norm=t=>(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const REJECT=/district|list of|disambiguation|taluka|tehsil|constituency|railway|village|city|town/i;
+function candidates(name){
+  const base=name.replace(/\s+fort$/i,'').trim();
+  const out=[base+' Fort',name,base]; // Fort wala title pehle: bare 'Raigad' disambiguation/district hai
+  return [...new Set(out)];
 }
+function exactOk(title,name){
+  if(!title||REJECT.test(title))return false;
+  const t=norm(title);
+  return candidates(name).some(c=>norm(c)===t);
+}
+async function fetchExact(name){
+  for(const cand of candidates(name)){
+    try{
+      const u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=extracts|pageimages&explaintext=1&pithumbsize=480&titles='+encodeURIComponent(cand);
+      const r=await fetch(u);if(!r.ok)continue;
+      const j=await r.json();const pg=Object.values((j.query&&j.query.pages)||{})[0];
+      if(!pg||pg.missing!==undefined||!exactOk(pg.title,name))continue;
+      if(/may refer to/i.test((pg.extract||'').slice(0,200)))continue; // disambiguation page reject
+      if(!/\bfort\b|fortress|killa/i.test((pg.extract||'').slice(0,600)))continue; // info fort ki hi ho, district ki nahi
+      const info=(pg.extract||'').split('\n').map(x=>x.trim()).filter(x=>x.length>60&&!/^==/.test(x)).slice(0,6).join('\n\n');
+      const first=(pg.thumbnail&&pg.thumbnail.source)||'';
+      const gal=await gallery(pg.title,name,first);
+      return{title:pg.title,info:info,gal:gal};
+    }catch(_){}
+  }
+  return null;
+}
+async function gallery(title,name,first){
+  let out=first?[first]:[];
+  try{
+    const u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=images&titles='+encodeURIComponent(title)+'&gimlimit=40&prop=imageinfo&iiprop=url|mime&iiurlwidth=480';
+    const r=await fetch(u);if(!r.ok)return out;
+    const j=await r.json();const pages=Object.values((j.query&&j.query.pages)||{});
+    const token=norm(name).split(' ')[0];
+    let items=pages.map(pg=>{const ii=(pg.imageinfo||[])[0]||{};return{file:pg.title||'',url:ii.thumburl||''};})
+      .filter(x=>x.url&&/\.jpe?g($|\?)/i.test(x.file+' '+x.url)&&!/logo|flag|icon|map|diagram|seal|coat|emblem|location|plan|svg/i.test(x.file));
+    items.sort((a,b)=>(norm(b.file).includes(token)?1:0)-(norm(a.file).includes(token)?1:0));
+    for(const x of items){if(out.length>=5)break;if(!out.includes(x.url))out.push(x.url);}
+  }catch(_){}
+  return out.slice(0,5);
+}
+function preload(urls){
+  return Promise.race([
+    Promise.all(urls.map(u=>new Promise(res=>{const i=new Image();i.onload=()=>res(u);i.onerror=()=>res(null);i.src=u;}))).then(a=>a.filter(Boolean)),
+    new Promise(res=>setTimeout(()=>res(urls),2600))
+  ]);
+}
+async function openFort(name){
+  const my=++seq;
+  // Tap par TURANT Rajmudra animation (fetch ka wait nahi)
+  modal.classList.add('open');modal.scrollTop=0;document.body.style.overflow='hidden';
+  $('fort-box').style.display='none';
+  const anim=$('raj-anim');anim.style.display='block';
+  const seal=$('raj-seal');seal.style.animation='none';void seal.offsetWidth;seal.style.animation='';
+  const started=Date.now();
+  const res=await fetchExact(name);
+  let gal=res?res.gal:[];
+  if(gal.length)gal=await preload(gal);
+  const wait=Math.max(0,1250-(Date.now()-started));
+  if(wait)await new Promise(r=>setTimeout(r,wait));
+  if(my!==seq)return; // beech me dusra tap/close ho gaya
+  anim.style.display='none';
+  $('fm-name').textContent='🏰 '+name;
+  const hero=$('fm-img');hero.removeAttribute('src');hero.style.display='none';
+  // Sirf load hui photos; blank placeholder box nahi
+  $('fm-gallery').innerHTML=gal.map(g=>'<img src="'+g+'" alt="'+name+' original photo" decoding="async" onerror="this.remove()">').join('');
+  let txt=(res&&res.info)?res.info:(name+' — is fort ki exact verified information abhi nahi mili, isliye galat info ya nakli photo nahi dikhayi gayi.');
+  if(gal.length&&gal.length<4)txt+='\n\nIs fort ki verified original photos abhi '+gal.length+' hi mili hain; aur verify karke jodi jayengi.';
+  const infoEl=$('fm-info');infoEl.style.whiteSpace='pre-line';infoEl.textContent=txt;
+  $('fort-box').style.display='block';modal.scrollTop=0;
+}
+function clean(t){return (t||'').trim().split('\n')[0].replace(/^[^A-Za-z]+/,'').replace(/\s+(1674|1659|1670|1664|1630|Capital|Battle|Sea Fort|Birthplace|First Fort|Hill Fort|Maharashtra Fort).*$/,'').replace(/\s+/g,' ').slice(0,60).trim();}
 function fortNameFrom(el){
-  const fig=el.closest('#all-fort-grid figure, #forts figure');
+  const fig=el.closest&&el.closest('#all-fort-grid figure, #forts figure');
   if(fig){const n=fig.querySelector('figcaption div,h3,h4,strong,figcaption');if(n)return clean(n.textContent);}
-  const ring=el.closest('#fort3d-ring > div');if(ring)return clean(ring.textContent);
-  const acc=el.closest('#fort-accordion-container .accordion-item');if(acc){const b=acc.querySelector('button');if(b)return clean(b.textContent);}
-  const img=el.closest('img[data-fort]');if(img)return clean(img.dataset.fort);
+  const ring=el.closest&&el.closest('#fort3d-ring > div');if(ring)return clean(ring.textContent);
+  const acc=el.closest&&el.closest('#fort-accordion-container .accordion-item');if(acc){const b=acc.querySelector('button');if(b)return clean(b.textContent);}
+  const img=el.closest&&el.closest('img[data-fort]');if(img)return clean(img.dataset.fort);
   return'';
 }
-function clean(t){return (t||'').trim().split('\n')[0].replace(/^[^\w]+/,'').replace(/\s+(1674|1659|1670|1664|1630|Capital|Battle|Sea Fort|Birthplace|First Fort|Hill Fort|Maharashtra Fort).*$/,'').slice(0,60).trim();}
+const HIT='#all-fort-grid figure, #forts figure, #fort3d-ring > div, #fort-accordion-container .accordion-item img, #forts img[data-fort]';
+function handle(e){
+  if(modal.classList.contains('open')&&e.target.closest&&e.target.closest('#fort-modal'))return;
+  const hit=e.target.closest&&e.target.closest(HIT);if(!hit)return;
+  const name=fortNameFrom(e.target);if(!name)return;
+  e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+  const now=Date.now();
+  if(name===lastTap.name&&now-lastTap.t<1200)return; // pointerup+click ek hi tap
+  lastTap={name:name,t:now};
+  openFort(name);
+}
 let down=null;
 document.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:Date.now()};},true);
 document.addEventListener('pointerup',e=>{
-  if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);const dt=Date.now()-down.t;down=null;
-  if(moved>14||dt>700)return;
-  const hit=e.target.closest('#all-fort-grid figure, #forts figure, #fort3d-ring > div, #fort-accordion-container .accordion-item img, #forts img[data-fort]');
-  if(!hit)return;const name=fortNameFrom(e.target);if(name){e.preventDefault();e.stopPropagation();openFort(name);}
+  if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=Date.now()-down.t;down=null;
+  if(moved>14||dt>800)return;
+  handle(e);
 },true);
-document.addEventListener('click',e=>{
-  const hit=e.target.closest('#all-fort-grid figure, #forts figure, #fort3d-ring > div, #fort-accordion-container .accordion-item img, #forts img[data-fort]');
-  if(!hit)return;const name=fortNameFrom(e.target);if(name){e.preventDefault();e.stopPropagation();openFort(name);}
-},true);
-const closeBtn=modal.querySelector('button');if(closeBtn)closeBtn.addEventListener('click',()=>{document.body.style.overflow='';});
-modal.addEventListener('click',e=>{if(e.target===modal)document.body.style.overflow='';});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.style.overflow='';});
+document.addEventListener('click',handle,true);
+function close(){seq++;modal.classList.remove('open');document.body.style.overflow='';lastTap={name:'',t:0};}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('#fort-box button'))close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+window.__openFortTap=openFort; // local test ke liye
 })();
 </script>
 

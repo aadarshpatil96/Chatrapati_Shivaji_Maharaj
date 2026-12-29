@@ -1352,5 +1352,13 @@ document.getElementById('visual-save').onclick=async()=>{
 })();
 
 </script>
+<script>
+(function(){const btn=document.createElement('button');btn.textContent='📩 Improvement Message Bhejo (Admin)';btn.style.cssText='position:fixed;right:14px;bottom:76px;z-index:290;background:#7a1f2b;color:#fff;border:0;padding:12px 16px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)';
+btn.onclick=async()=>{const token=prompt('Admin password (GitHub token) dalo:');if(!token)return;const msg=prompt('Kya improve karna hai? Message likho, Muse correct karega:');if(!msg)return;
+try{const r=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/issues',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({title:'Admin improvement: '+msg.slice(0,60),body:msg+'\n\nAdmin ne bheja hai. Muse, please correct karo.'})});
+alert(r.ok?'✅ Message bhej diya! Muse check karke correct karega.':'❌ Nahi gaya, token check karo.');}catch(e){alert('❌ Nahi gaya.');}};
+document.body.appendChild(btn);})();
+
+</script>
 </body>
 </html>

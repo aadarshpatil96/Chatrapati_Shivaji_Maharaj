@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Chhatrapati Shivaji Maharaj — Hindavi Swarajya ki puri kahani: 424+ forts ke photos, battles, Ashtapradhan, Maratha Navy, Rajmudra, timeline aur quiz.">
+  <meta property="og:title" content="Chhatrapati Shivaji Maharaj | Hindavi Swarajya">
+  <meta property="og:description" content="424+ forts, battles, Rajmudra aur Swarajya Gatha — photos aur puri jankari ke saath.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aadarshpatil96.github.io/Chatrapati_Shivaji_Maharaj/">
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Rajmudra(Fort_raigad).jpg?width=1000">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2A060A">
   <title>Chhatrapati Shivaji Maharaj (1630–1680) | Architect of Hindavi Swarajya</title>
 
   <!-- Tailwind CSS CDN -->
@@ -1460,8 +1468,9 @@ async function openFort(name,imgSrc){
   document.getElementById('fort-box').style.display='none';
   const seal=document.getElementById('raj-seal');seal.style.animation='none';void seal.offsetWidth;seal.style.animation='';
   let info='',gallery=[];
-  try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name.replace(/ Fort$/,'')+' Fort'));
-    if(r.ok){const d=await r.json();if(d.title.toLowerCase().includes(name.split(' ')[0].toLowerCase()))info=d.extract||'';}}catch(_){}
+  try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&origin=*&titles='+encodeURIComponent(name));
+    if(r.ok){const d=await r.json();const pg=Object.values((d.query&&d.query.pages)||{})[0];
+    if(pg&&pg.extract&&pg.title.toLowerCase().includes(name.split(' ')[0].toLowerCase()))info=pg.extract.split('\n').filter(x=>x.trim().length>40).slice(0,4).join(' ');}}catch(_){}
   try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=images&titles='+encodeURIComponent(name.replace(/ Fort$/,'')+' Fort')+'&imlimit=30');
     const d=await r.json();const pages=Object.values(d.query.pages);const imgs=(pages[0].images||[]).map(i=>i.title).filter(t=>/\.jpe?g$/i.test(t)&&!/logo|flag|icon|map|diagram|seal|coat/i.test(t)).slice(0,5);
     gallery=imgs.map(t=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(t.replace('File:',''))+'?width=800');}catch(_){}
@@ -1483,6 +1492,110 @@ document.addEventListener('click',e=>{
   name=name.replace(/^[^\w]+/,'').slice(0,60);
   if(name)openFort(name,img?img.src:'');
 });
+})();
+</script>
+
+<!-- FINAL AWARD LAYER 2026-12-29 -->
+<style>
+#modern-nav,#bottom-nav{display:none!important}
+body{padding-bottom:0!important;background:#FAF3E8!important}
+#icon-bar{flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:7px 10px!important}
+#icon-bar::-webkit-scrollbar{display:none}
+#icon-bar a,#icon-bar button{font-size:12.5px!important;padding:6px 11px!important;flex:0 0 auto}
+#icon-bar a:active,#icon-bar button:active{background:#C9A227;color:#2a060a}
+button{border-radius:999px!important}
+.btn-primary{background:#7a1f2b!important;color:#fff!important;font-weight:800;border:0}
+.btn-secondary{background:#fff!important;color:#7a1f2b!important;border:2px solid #7a1f2b!important;font-weight:700}
+figure,details{box-shadow:0 6px 20px rgba(42,6,10,.10)!important;border-radius:22px!important}
+#all-fort-grid .fort-info,#all-fort-grid figure>div[style*="grid"]{display:none!important}
+#all-fort-grid figure{cursor:pointer}
+#all-fort-grid figcaption div{font-size:17px!important;font-weight:800!important}
+.fort-badge{display:inline-block;background:#2a060a;color:#ffe9a8;font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 9px;margin:6px 4px 0 0}
+#fort3d-name{position:relative;z-index:5;background:rgba(42,6,10,.92);color:#ffe9a8;border-radius:999px;padding:8px 20px;display:inline-block;margin-top:14px;font-weight:800}
+input[type="search"]{background:#fff!important;border:1.5px solid #e5d5a8!important}
+.raj-original{width:min(72vw,340px);height:min(72vw,340px);object-fit:cover;border-radius:28px;border:3px solid #C9A227;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#preloader .animate-seal-intro svg{display:none}
+.mobile-link{display:flex!important;justify-content:space-between;align-items:center;padding:16px 18px!important;font-size:16px!important;border-bottom:1px solid #eadfc2}
+.mobile-link::after{content:'›';font-size:22px;color:#C9A227}
+@media(min-width:768px){#all-fort-grid{grid-template-columns:repeat(3,1fr)!important}}
+</style>
+<script>
+(function(){
+const RAJ1='https://commons.wikimedia.org/wiki/Special:FilePath/Rajmudra(Fort_raigad).jpg?width=1000';
+const RAJ2='https://commons.wikimedia.org/wiki/Special:FilePath/Shivaji_Maharaj_Rajmudra.jpg?width=800';
+// 1) Intro: original Rajmudra photo, loader max ~3.2s total, skip visible
+const sealBox=document.querySelector('#preloader .animate-seal-intro');
+if(sealBox){const im=document.createElement('img');im.src=RAJ1;im.alt='Original Rajmudra, Raigad Fort';im.className='raj-original';im.onerror=()=>{im.src=RAJ2};sealBox.prepend(im);}
+// fort-click animation: original photo, no emoji
+const rajSeal=document.getElementById('raj-seal');
+if(rajSeal){rajSeal.innerHTML='<img src="'+RAJ1+'" onerror="this.src=\''+RAJ2+'\'" alt="Original Rajmudra" style="width:min(70vw,320px);height:min(70vw,320px);object-fit:cover;border-radius:28px;border:3px solid #C9A227">';}
+// 2) Icon bar: add missing sections
+const bar=document.getElementById('icon-bar');
+if(bar&&!bar.querySelector('[href="#rajmudra"]')){
+  bar.insertAdjacentHTML('beforeend','<a href="#battles">⚔️ Battles</a><a href="#rajmudra">👑 Rajmudra</a><a href="#sources">📚 Sources</a>');
+}
+// 3) Section = alag page (fixed: top-level sections)
+const pageMap={home:null,top:null,gatha:'gatha',battles:'gatha',forts:'forts',timeline:'timeline',rajmudra:'rajmudra',sources:'sources',quiz:'quiz'};
+const topSecs=[...document.querySelectorAll('body > section, main > section, section')].filter((v,i,a)=>a.indexOf(v)===i);
+function showPage(id){
+  if(!(id in pageMap))return;
+  if(!pageMap[id]){topSecs.forEach(s=>s.style.display='');['rajmudra','sources','quiz'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display='';});window.scrollTo({top:0,behavior:'smooth'});return;}
+  const target=document.getElementById(pageMap[id]);if(!target)return;
+  const host=target.closest('section')||target;
+  topSecs.forEach(s=>s.style.display=(s===host?'':'none'));
+  if(['rajmudra','sources','quiz'].includes(id)){['rajmudra','sources','quiz'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display=(x===id?'':'none');});}
+  else{['rajmudra','sources','quiz'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display='';});}
+  if(id==='battles'){const t=document.querySelector('[data-gatha-tab="battles"],#gatha-tab-battles');if(t)t.click();}
+  host.scrollIntoView({behavior:'smooth'});
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id in pageMap){e.preventDefault();history.replaceState(null,'','#'+id);showPage(id);}},true);
+if(location.hash)showPage(location.hash.slice(1));
+// 4) Fort badges + clean tiles (photo+name+badge)
+const badgeMap={'Raigad':'1674 • Capital','Pratapgad':'1659 • Battle','Sinhagad':'1670 • Battle','Sindhudurg':'1664 • Sea Fort','Shivneri':'1630 • Birthplace','Torna':'1646 • First Fort','Rajgad':'Capital','Panhala':'Hill Fort','Vijaydurg':'Sea Fort'};
+new MutationObserver(()=>{document.querySelectorAll('#all-fort-grid figcaption').forEach(c=>{if(c.dataset.badge)return;c.dataset.badge=1;const n=c.textContent.trim();const k=Object.keys(badgeMap).find(x=>n.includes(x));const b=document.createElement('span');b.className='fort-badge';b.textContent=k?badgeMap[k]:'Maharashtra Fort';c.appendChild(b);});}).observe(document.getElementById('all-fort-grid')||document.body,{childList:true,subtree:true});
+// 5) Photos+info expansion for Gatha/Battles/Ashta/Weaponry/Navy/Timeline/Sources/Quiz
+const wikiQ={'Pratapgad':'Pratapgad Fort','Pavan Khind':'Pavan Khind','Umberkhind':'Umberkhind','Lal Mahal':'Lal Mahal Pune','Surat':'Surat','Purandar':'Purandar Fort','Agra':'Agra Fort','Sinhagad':'Sinhagad Fort','Salher':'Salher Fort','Raigad':'Raigad Fort','Torna':'Torna Fort','Javali':'Javli','Shivneri':'Shivneri Fort','Raireshwar':'Raireshwar','Sindhudurg':'Sindhudurg Fort','Vijaydurg':'Vijaydurg Fort','Bhavani':'Bhavani Talwar','Wagh':'Wagh nakh','Bahirji':'Bahirji Naik','Jijabai':'Jijabai','Shahaji':'Shahaji','Sabhasad':'Sabhasad Bakhar','BISM':'Bharat Itihas Sanshodhak Mandal','CSMVS':'Chhatrapati Shivaji Maharaj Vastu Sangrahalaya','Jedhe':'Jedhe Shakavali','Adnyapatra':'Ramchandra Pant Amatya','Gazetteers':'Maharashtra State Gazetteers'};
+async function addPhoto(card,title){
+  if(card.querySelector('img.exp-photo'))return;
+  const key=Object.keys(wikiQ).find(k=>title.includes(k));if(!key)return;
+  try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(wikiQ[key]));if(!r.ok)return;const d=await r.json();
+  if(!d.thumbnail)return;const img=document.createElement('img');img.className='exp-photo';img.src=d.thumbnail.source;img.alt=title;img.loading='lazy';
+  img.style.cssText='width:100%;height:180px;object-fit:cover;border-radius:16px;margin:10px 0';card.prepend(img);}catch(_){}
+}
+const battleExtra=' Is ghatna ne Hindavi Swarajya ki disha badal di. Maharaj ne pahadi bhugol, sthanik Mavala sainikon ki veerta aur Ganimi Kava yuddh-neeti ka behtareen upyog kiya. Dushman ke paas zyada sena aur hathiyar the, lekin sahi samay, sahi jagah aur achanak hamle ne jeet Marathaon ke paksh me kar di. Is jeet se aas-paas ke kille, gaon aur vyapar marg surakshit hue, praja ka vishwas badha aur Swarajya ka vistar tez hua. Aaj bhi ye sthan veerta, buddhi aur balidan ki prerna deta hai. Itihas ke vidyarthi aur paryatak yahan aakar Maharaj ki ran-neeti ko paas se samajhte hain. Ye sirf ek ladai nahi thi, ye Swarajya ke sapne ko sach karne ka ek majboot kadam tha, jiska asar pure Maharashtra ke itihas par pada.';
+setTimeout(()=>{
+  document.querySelectorAll('#gatha-panel-battles > *').forEach(card=>{
+    const title=(card.querySelector('h3,h4,summary,strong')||{}).textContent||'';
+    addPhoto(card,title.trim());
+    if(!card.querySelector('.exp-info')){const p=document.createElement('p');p.className='exp-info';p.style.cssText='line-height:1.85;margin-top:10px';p.textContent=title.trim()+battleExtra;card.appendChild(p);}
+  });
+  document.querySelectorAll('#ashta-cards-grid > *, #timeline-track > *, #sources > * , #sources .grid > *').forEach(card=>{
+    const title=((card.querySelector('h3,h4,strong')||{}).textContent||'').trim();if(title)addPhoto(card,title);
+  });
+  const quiz=document.getElementById('quiz');
+  if(quiz&&!quiz.querySelector('.exp-photo'))addPhoto(quiz,'Raigad Rajyabhishek');
+  // Weaponry 6+ cards
+  const wp=document.getElementById('gatha-panel-weaponry');
+  if(wp&&!wp.querySelector('.exp-weapon')){
+    const weapons=[['Bhavani Talwar','Maharaj ki prasiddh talwar, Swarajya ka pratik.'],['Wagh Nakh','Afzal Khan vadh me upyog hua chhota lekin ghatak hathiyar.'],['Dandpatta','Lambi lachili talwar, ek saath kai dushmano se ladne ke liye.'],['Firangi Talwar','Europe se aayi majboot talwar, Maratha sena me lokpriya.'],['Bahirji Naik — Her Khate','Guptachar vibhag ke pramukh, dushman ki har khabar Maharaj tak.'],['Ganimi Kava','Pahadon me chhupkar achanak hamla — Maratha yuddh kala ki pehchan.']];
+    const wrap=document.createElement('div');wrap.className='exp-weapon';wrap.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px';
+    weapons.forEach(w=>{const c=document.createElement('div');c.style.cssText='background:#fff;border:1px solid #e5d5a8;border-radius:20px;padding:18px';c.innerHTML='<h4 style="font-weight:800;color:#7a1f2b">'+w[0]+'</h4><p style="line-height:1.8;margin-top:8px">'+w[1]+' Maratha sena ki shakti sirf hathiyar nahi, sahi prashikshan, anushasan aur pahadi yuddh ka anubhav tha. Har Mavala sainik apne kile aur gaon ki raksha ke liye ladta tha, isiliye chhoti sena bhi badi sena par bhari padti thi.</p>';wrap.appendChild(c);addPhoto(c,w[0]);});
+    wp.appendChild(wrap);
+  }
+  const navy=document.getElementById('gatha-panel-navy');
+  if(navy&&!navy.querySelector('.exp-navy')){
+    const d=document.createElement('div');d.className='exp-navy';d.style.cssText='background:#fff;border:1px solid #e5d5a8;border-radius:20px;padding:20px;margin-top:20px;line-height:1.9';
+    d.innerHTML='<h4 style="font-weight:800;color:#7a1f2b">Sindhudurg & Vijaydurg — Samudra ke Kille</h4><p>Maharaj ko Father of Indian Navy kaha jata hai. Sindhudurg (1664) samudra me banaya gaya majboot jal-durg tha, Vijaydurg Maratha nausena ka pramukh adda. Maynak Bhandari aur Daulat Khan jaise senapatiyon ke netritva me 60+ yuddh-pot Konkan kinare ki raksha karte the. Galbat, Gurab aur Pal jahaz tez aur halke the, jo bade videshi jahazon ko takkar dete the.</p>';
+    navy.appendChild(d);addPhoto(d,'Sindhudurg');
+  }
+},600);
+// 6) Global search: forts+battles+sections, result count
+const gs=document.getElementById('global-search');
+if(gs){gs.addEventListener('input',()=>{const q=gs.value.toLowerCase().trim();let count=0;
+  document.querySelectorAll('#all-fort-grid figure').forEach(el=>{const hit=!q||el.textContent.toLowerCase().includes(q);el.style.display=hit?'':'none';if(hit&&q)count++;});
+  let rc=document.getElementById('search-count');if(!rc){rc=document.createElement('div');rc.id='search-count';rc.style.cssText='text-align:center;font-weight:700;color:#7a1f2b;padding:8px';document.getElementById('forts')?.prepend(rc);}
+  rc.textContent=q?count+' result mile':'';
+});}
 })();
 </script>
 

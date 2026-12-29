@@ -192,7 +192,7 @@
   <h3 style="margin:0 0 8px;color:#7a1f2b">Admin Login</h3>
   <p style="font-size:14px">Email: <b>shindeaadarsh759@gmail.com</b><br>Password me apna <b>GitHub token</b> dalo — usi se website change save hoga. OTP static website par nahi hota.</p>
   <input id="admin-pass" type="password" placeholder="GitHub token / password" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;box-sizing:border-box">
-  <textarea id="admin-note" placeholder="Website par announcement likho..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:10px;box-sizing:border-box"></textarea>
+  <button id="admin-load" style="width:100%;padding:12px;border-radius:12px;background:#C9A227;border:0;font-weight:700;margin-top:10px">Login karke Puri Website Load Karo</button><textarea id="admin-full" placeholder="Puri website ka code yahan aayega, kuch bhi change karo..." style="width:100%;height:180px;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:10px;box-sizing:border-box"></textarea><textarea id="admin-note" placeholder="Website par announcement likho..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:10px;box-sizing:border-box"></textarea>
   <div style="display:flex;gap:10px;margin-top:12px">
    <button id="admin-save" style="flex:1;background:#14532d;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:700">Login + Save Change</button>
    <button id="admin-close" style="padding:12px 18px;border-radius:12px">Band Karo</button>
@@ -208,9 +208,11 @@ document.getElementById('site-search').addEventListener('input',e=>{const q=e.ta
 const modal=document.getElementById('admin-modal');
 document.getElementById('admin-btn').onclick=()=>modal.style.display='flex';
 document.getElementById('admin-close').onclick=()=>modal.style.display='none';
+let adminSha=null;
+document.getElementById('admin-load').onclick=async()=>{const token=document.getElementById('admin-pass').value.trim();const msg=document.getElementById('admin-msg');try{const r=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/contents/index.html',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw 0;const d=await r.json();adminSha=d.sha;document.getElementById('admin-full').value=decodeURIComponent(escape(atob(d.content.replace(/\n/g,''))));msg.textContent='✅ Login ho gaya! Ab kuch bhi change karke Save dabao.';}catch(e){msg.textContent='❌ Login nahi hua, sahi token dalo.';}};
 document.getElementById('admin-save').onclick=async()=>{const token=document.getElementById('admin-pass').value.trim();const note=document.getElementById('admin-note').value.trim();const msg=document.getElementById('admin-msg');
 if(!token){msg.textContent='Password/token dalo.';return;}
-try{const r=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/contents/index.html',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw new Error('login fail');const d=await r.json();let html=decodeURIComponent(escape(atob(d.content.replace(/\n/g,''))));
+try{const r=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/contents/index.html',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw new Error('login fail');const d=await r.json();let html=document.getElementById('admin-full').value.trim()||decodeURIComponent(escape(atob(d.content.replace(/\n/g,''))));
 html=html.replace(/<div id="admin-announce"[^>]*>.*?<\/div>/,'<div id="admin-announce" style="background:#7a1f2b;color:#ffe9a8;text-align:center;padding:8px;font-weight:700">'+note.replace(/</g,'&lt;')+'</div>');
 const put=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/contents/index.html',{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({message:'Admin update announcement',content:btoa(unescape(encodeURIComponent(html))),sha:d.sha})});
 if(!put.ok)throw new Error('save fail');localStorage.setItem('admin-announce',note);document.getElementById('admin-announce').textContent=note;msg.textContent='✅ Login ho gaya, change save ho gaya! 1-2 minute me live.';}catch(e){msg.textContent='❌ Login/save nahi hua. Sahi GitHub token dalo.';}};

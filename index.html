@@ -180,6 +180,39 @@
   </div>
 
 
+<style>
+html{scroll-behavior:smooth}
+#modern-nav{position:sticky;top:0;z-index:80;backdrop-filter:blur(14px);background:rgba(255,248,236,.88);border-bottom:1px solid rgba(201,162,39,.5);padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#modern-nav a{font-weight:700;color:#7a1f2b;text-decoration:none;padding:6px 10px;border-radius:999px}
+#modern-nav a:hover{background:#7a1f2b;color:#ffe9a8}
+#modern-search{flex:1;min-width:170px;padding:11px 18px;border-radius:999px;border:2px solid #C9A227;font-size:15px}
+#scroll-progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ff7a00,#C9A227,#14532d);z-index:120;width:0}
+.reveal{opacity:0;transform:translateY(36px) rotateX(6deg);transition:all .8s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
+.tilt:hover{box-shadow:0 24px 50px rgba(0,0,0,.25)}
+section{scroll-margin-top:90px}
+</style>
+<div id="scroll-progress"></div>
+<nav id="modern-nav">
+ <strong style="color:#7a1f2b">🚩 Hindavi Swarajya</strong>
+ <input id="modern-search" placeholder="🔍 Fort, battle, Maharaj search karo...">
+ <a href="#forts">🏰 Forts</a><a href="#timeline">📜 Timeline</a><a href="#battles">⚔️ Battles</a><a href="#rajmudra">👑 Rajmudra</a><a href="#quiz">🧠 Quiz</a>
+</nav>
+<script>
+(function(){
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('scroll-progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.08});
+document.querySelectorAll('section,figure,.accordion-item').forEach(el=>{el.classList.add('reveal');io.observe(el);});
+document.querySelectorAll('figure,.accordion-item').forEach(card=>{card.classList.add('tilt');
+card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';});
+card.addEventListener('pointerleave',()=>card.style.transform='');});
+document.getElementById('modern-search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();
+document.querySelectorAll('#all-fort-grid figure, .accordion-item').forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});
+if(q){const f=document.getElementById('forts');if(f)f.scrollIntoView({behavior:'smooth'});}});
+})();
+</script>
+
   <!-- ==================== 2. TOP ANNOUNCEMENT MARQUEE BAR (#3A090E) ==================== -->
   <div class="bg-basalt text-goldLight text-xs py-2 overflow-hidden border-b border-gold/30">
     <div class="animate-marquee font-cinzel tracking-wider items-center gap-8" id="marquee-track">

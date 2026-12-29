@@ -1412,5 +1412,26 @@ if(q)document.getElementById('forts')?.scrollIntoView({behavior:'smooth'});});
 .mobile-link{display:inline-block!important;margin:4px!important;background:#fff;border:1px solid #C9A227;border-radius:999px!important;padding:8px 14px!important;font-weight:700}
 </style>
 
+<script>
+// Section = alag page: select karo, sirf wahi section khulega. Home = sab.
+(function(){
+const secs=['home','gatha','forts','timeline','rajmudra','sources','quiz','battles'];
+function show(id){
+  if(!id||id==='home'||id==='top'){secs.forEach(s=>{const el=document.getElementById(s);if(el)el.style.display='';});window.scrollTo({top:0,behavior:'smooth'});return;}
+  let found=false;
+  secs.forEach(s=>{const el=document.getElementById(s);if(!el)return;
+    if(s===id||(id==='battles'&&s==='gatha')){el.style.display='';found=true;}else if(s!=='home'){el.style.display='none';}});
+  const home=document.getElementById('home'); if(home&&id!=='home')home.style.display='none';
+  if(found){const t=document.getElementById(id==='battles'?'gatha':id);t.scrollIntoView({behavior:'smooth'});}
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const id=a.getAttribute('href').slice(1);
+  if(secs.includes(id)||id==='top'){e.preventDefault();history.replaceState(null,'','#'+id);show(id);}
+});
+if(location.hash)show(location.hash.slice(1));
+})();
+</script>
+
 </body>
 </html>

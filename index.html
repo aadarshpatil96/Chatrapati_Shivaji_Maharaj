@@ -1384,5 +1384,25 @@ section{scroll-margin-top:110px}
 ::selection{background:#C9A227;color:#2a060a}
 </style>
 
+<style>
+#icon-bar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;gap:8px;align-items:center;padding:8px 12px;background:rgba(42,6,10,.92);backdrop-filter:blur(14px)}
+#icon-bar a,#icon-bar button{color:#ffe9a8;background:rgba(255,255,255,.08);border:1px solid rgba(201,162,39,.5);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+#icon-search{flex:1;display:none}
+#icon-search input{width:100%}
+body{padding-top:52px}
+</style>
+<div id="icon-bar">
+<a href="#top" title="Home">🏠 Home</a>
+<button id="search-toggle" title="Search">🔍 Search</button>
+<a href="#forts">🏰 Forts</a><a href="#gatha">📖 Gatha</a><a href="#timeline">📜 Timeline</a><a href="#quiz">🧠 Quiz</a>
+<span id="icon-search"><input type="search" id="global-search" placeholder="Fort, battle, Maharaj search karo…"></span>
+</div>
+<script>
+document.getElementById('search-toggle').onclick=()=>{const s=document.getElementById('icon-search');s.style.display=s.style.display==='block'?'none':'block';if(s.style.display==='block')document.getElementById('global-search').focus();};
+document.getElementById('global-search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
+document.querySelectorAll('#all-fort-grid > *, details').forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});
+if(q)document.getElementById('forts')?.scrollIntoView({behavior:'smooth'});});
+</script>
+
 </body>
 </html>

@@ -1088,7 +1088,7 @@
             <div class="accordion-content bg-white">
               <div class="accordion-inner">
                 <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-t border-gold/30">
-                  <div class="lg:col-span-5">${buildFortSVG(f.type, f.name)}</div>
+                  <div class="lg:col-span-5"><img data-fort="${f.name}" alt="${f.name} original photo" loading="lazy" class="w-full h-64 rounded-xl border border-gold/35 object-cover bg-parchment"></div>
                   <div class="lg:col-span-7 space-y-4">
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       <div class="rounded-xl bg-parchment p-3 border border-sahyadri/15"><span class="text-[10px] uppercase text-sahyadri font-bold block">Elevation</span><span class="text-xs sm:text-sm font-semibold">${f.elev}</span></div>
@@ -1280,6 +1280,11 @@ async function wikiPhoto(q){try{let r=await fetch('https://en.wikipedia.org/api/
 async function swap(){const svgs=document.querySelectorAll('#fort-accordion-container svg, svg[aria-label*="Fort"], svg[aria-label*="fort"]');for(const svg of svgs){if(svg.dataset.swapped)continue;svg.dataset.swapped=1;const card=svg.closest('.accordion-item')||svg.parentElement;const title=(card&&card.querySelector('button')?card.querySelector('button').textContent:'Raigad Fort').trim().split('\n')[0];const src=await wikiPhoto(title.includes('Fort')?title:title+' Fort');if(src){const img=document.createElement('img');img.src=src;img.alt=title+' original photo';img.loading='lazy';img.className='w-full h-48 rounded-xl border border-gold/35 object-cover';svg.replaceWith(img);}}}
 new MutationObserver(()=>swap()).observe(document.body,{childList:true,subtree:true});swap();
 })();
+
+</script>
+<script>
+(function(){async function load(){document.querySelectorAll('img[data-fort]:not([data-done])').forEach(async img=>{img.dataset.done=1;const name=img.dataset.fort;try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name));if(r.ok){const d=await r.json();const src=(d.originalimage&&d.originalimage.source)||(d.thumbnail&&d.thumbnail.source);if(src)img.src=src;}}catch(_){}});}
+new MutationObserver(load).observe(document.body,{childList:true,subtree:true});load();})();
 
 </script>
 </body>

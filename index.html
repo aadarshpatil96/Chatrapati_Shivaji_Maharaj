@@ -1334,7 +1334,7 @@ bar.innerHTML='✏️ Edit Mode: photo/text dabao, change karo <button id="visua
 document.body.appendChild(bar);
 let token='';
 const loadBtn=document.getElementById('admin-load');
-if(loadBtn)loadBtn.addEventListener('click',()=>{token=document.getElementById('admin-pass').value.trim();if(token){bar.style.display='flex';document.getElementById('admin-modal').style.display='none';enable();}});
+if(loadBtn)loadBtn.addEventListener('click',()=>{token=document.getElementById('admin-pass').value.trim();if(token){bar.style.display='flex';document.getElementById('admin-modal').style.display='none';if(window.__showImprovement)window.__showImprovement();enable();}});
 function enable(){
  document.querySelectorAll('img').forEach(img=>{img.style.outline='3px dashed #C9A227';img.onclick=e=>{e.preventDefault();const u=prompt('Nayi photo ka link dalo (ya khali chhodo):',img.src);if(u)img.src=u;};});
  document.querySelectorAll('h1,h2,h3,p,span,figcaption,button,a').forEach(el=>{if(el.closest('#visual-bar,#admin-modal'))return;el.contentEditable='true';el.style.outline='1px dashed rgba(201,162,39,.6)';});
@@ -1353,7 +1353,7 @@ document.getElementById('visual-save').onclick=async()=>{
 
 </script>
 <script>
-(function(){const btn=document.createElement('button');btn.textContent='📩 Improvement Message Bhejo (Admin)';btn.style.cssText='position:fixed;right:14px;bottom:14px;z-index:290;background:#7a1f2b;color:#fff;border:0;padding:12px 16px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)';
+(function(){const btn=document.createElement('button');btn.textContent='📩 Improvement Message Bhejo (Admin)';btn.style.display='none';window.__showImprovement=()=>btn.style.display='block';btn.style.cssText='position:fixed;right:14px;bottom:14px;z-index:290;background:#7a1f2b;color:#fff;border:0;padding:12px 16px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)';
 btn.onclick=async()=>{const token=prompt('Admin password (GitHub token) dalo:');if(!token)return;const msg=prompt('Kya improve karna hai? Message likho, Muse correct karega:');if(!msg)return;
 try{const r=await fetch('https://api.github.com/repos/aadarshpatil96/Chatrapati_Shivaji_Maharaj/issues',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({title:'Admin improvement: '+msg.slice(0,60),body:msg+'\n\nAdmin ne bheja hai. Muse, please correct karo.'})});
 alert(r.ok?'✅ Message bhej diya! Muse check karke correct karega.':'❌ Nahi gaya, token check karo.');}catch(e){alert('❌ Nahi gaya.');}};

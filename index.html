@@ -1463,7 +1463,7 @@ async function openFort(name,imgSrc){
   try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name.replace(/ Fort$/,'')+' Fort'));
     if(r.ok){const d=await r.json();if(d.title.toLowerCase().includes(name.split(' ')[0].toLowerCase()))info=d.extract||'';}}catch(_){}
   try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=images&titles='+encodeURIComponent(name.replace(/ Fort$/,'')+' Fort')+'&imlimit=30');
-    const d=await r.json();const pages=Object.values(d.query.pages);const imgs=(pages[0].images||[]).map(i=>i.title).filter(t=>/\.jpe?g$/i.test(t)&&!/logo|flag|icon|map|diagram|seal|coat/i.test(t)).slice(0,4);
+    const d=await r.json();const pages=Object.values(d.query.pages);const imgs=(pages[0].images||[]).map(i=>i.title).filter(t=>/\.jpe?g$/i.test(t)&&!/logo|flag|icon|map|diagram|seal|coat/i.test(t)).slice(0,5);
     gallery=imgs.map(t=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(t.replace('File:',''))+'?width=800');}catch(_){}
   setTimeout(()=>{
     document.getElementById('raj-anim').style.display='none';
